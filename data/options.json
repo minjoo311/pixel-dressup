@@ -373,7 +373,8 @@
     },
     "protectRows": 58,
     "dropRows": {
-      "top": [96, 191]
+      "top": [96, 191],
+      "bottom": [0, 101]
     }
   }
 }

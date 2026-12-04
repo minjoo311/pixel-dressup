@@ -247,6 +247,8 @@ export function extractGarment({ result, base, mask, palettes, body, protectRows
   const bd = (body || base).getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
   const zone = dilate(mask.mask, W, H, 1);
   const dist = (i, arr) => Math.abs(d[i] - arr[i]) + Math.abs(d[i + 1] - arr[i + 1]) + Math.abs(d[i + 2] - arr[i + 2]);
+  const bodyZone = dilate(Uint8Array.from({ length: W * H }, (_, i) => (bd[i * 4 + 3] ? 1 : 0)), W, H, 2);
+  const dropped = new Uint8Array(W * H); // 1 = 맨살/머리로 판단해서 뺀 곳
 
   for (let i = 0; i < W * H; i++) {
     const p = i * 4;
@@ -260,13 +262,33 @@ export function extractGarment({ result, base, mask, palettes, body, protectRows
       const wasSkin = nearAny(R, G, B, palettes.skin, 30);
       const wasHair = !wasSkin && nearAny(R, G, B, palettes.hair, 30);
       // 원래 맨살이던 곳 + 결과도 살색 + 크게 안 바뀜 → 다시 그린 맨살
-      if (wasSkin && skinish(d[p], d[p + 1], d[p + 2]) && dist(p, bd) < 90) { d[p + 3] = 0; continue; }
-      if (wasHair && !keepHair && dist(p, bd) < 90) { d[p + 3] = 0; continue; }
-      if (nearAny(d[p], d[p + 1], d[p + 2], palettes.skin, 18)) { d[p + 3] = 0; continue; }
-      if (!keepHair && y < H * 0.45 && nearAny(d[p], d[p + 1], d[p + 2], palettes.hair, 18)) { d[p + 3] = 0; continue; }
+      if (wasSkin && skinish(d[p], d[p + 1], d[p + 2]) && dist(p, bd) < 90) { d[p + 3] = 0; dropped[i] = 1; continue; }
+      if (wasHair && !keepHair && dist(p, bd) < 90) { d[p + 3] = 0; dropped[i] = 1; continue; }
+      if (nearAny(d[p], d[p + 1], d[p + 2], palettes.skin, 18)) { d[p + 3] = 0; dropped[i] = 1; continue; }
+      if (!keepHair && y < H * 0.45 && nearAny(d[p], d[p + 1], d[p + 2], palettes.hair, 18)) { d[p + 3] = 0; dropped[i] = 1; continue; }
       // 그대로 둘 옷(예: 반바지) 자리에 다시 그려진 비슷한 색
       if (dropRows && y >= dropRows[0] && y <= dropRows[1] && dist(p, bd) < 70) { d[p + 3] = 0; continue; }
     }
+    // AI가 팔·다리를 살짝 옮겨 그린 경우: 몸 근처의 살색은 맨살로 봄
+    if (palettes && bodyZone[i] && skinish(d[p], d[p + 1], d[p + 2]) && nearAny(d[p], d[p + 1], d[p + 2], palettes.skin, 36)) {
+      d[p + 3] = 0; dropped[i] = 1; continue;
+    }
+  }
+  // 뺀 맨살/머리 바로 옆의 어두운 갈색 외곽선(팔 윤곽선 등)도 정리
+  for (let pass = 0; pass < 2; pass++) {
+    const kill = [];
+    for (let y = 1; y < H - 1; y++) {
+      for (let x = 1; x < W - 1; x++) {
+        const i = y * W + x, p = i * 4;
+        if (!d[p + 3]) continue;
+        const [h, s2, l] = hsl(d[p], d[p + 1], d[p + 2]);
+        if (!((h <= 45 || h >= 330) && l < 0.5 && s2 > 0.08)) continue;
+        let near = false;
+        for (let dy = -1; dy <= 1 && !near; dy++) for (let dx = -1; dx <= 1; dx++) if (dropped[i + dy * W + dx]) { near = true; break; }
+        if (near) kill.push(i);
+      }
+    }
+    kill.forEach((i) => { d[i * 4 + 3] = 0; dropped[i] = 1; });
   }
 
   // 조각 정리: 가장 큰 덩어리 기준으로 너무 작은 조각은 제거

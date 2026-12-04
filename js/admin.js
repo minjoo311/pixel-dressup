@@ -923,6 +923,7 @@ async function generateAll() {
       await processDraft(draft);
       drafts.push(draft);
       window.__pcLastAI = draft.ai; // 점검용
+      (window.__pcAI ||= []).push(draft.ai);
       renderDrafts();
       aiStatusMsg(`${done + failed}/${jobs.length} 완료${failed ? ` (실패 ${failed})` : ""}${usageText(usage)}`);
       game.sound.play("equip");
