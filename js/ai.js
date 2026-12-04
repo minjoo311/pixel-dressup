@@ -402,7 +402,7 @@ export function extractGarment({ result, base, mask, palettes, body, protectRows
 // 옷이 덮는데 AI 결과에선 비어 있는 바디 픽셀 → 이 옷을 입으면 원래 몸에서 지울 부분
 // - 옷 가장자리 2px 안쪽만 (멀리 떨어진 곳의 팔·다리를 지우지 않게)
 // - hideSkin=false면 맨살은 안 지우고 속옷(캐미솔·반바지)만 지움
-export function extractHide({ result, mask, body, protectRows = 0, palettes = null, hideSkin = true }, garment) {
+export function extractHide({ result, mask, body, protectRows = 0, palettes = null, hideSkin = true, nearOnly = true }, garment) {
   const W = body.width, H = body.height;
   const c = document.createElement("canvas");
   c.width = W;
@@ -414,7 +414,7 @@ export function extractHide({ result, mask, body, protectRows = 0, palettes = nu
   const bd = body.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
   const g = garment ? garment.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data : null;
   const out = ctx.createImageData(W, H);
-  const near = g ? dilate(Uint8Array.from({ length: W * H }, (_, i) => (g[i * 4 + 3] ? 1 : 0)), W, H, 2) : null;
+  const near = g && nearOnly ? dilate(Uint8Array.from({ length: W * H }, (_, i) => (g[i * 4 + 3] ? 1 : 0)), W, H, 2) : null;
   let n = 0;
   for (let i = 0; i < W * H; i++) {
     const y = (i / W) | 0;

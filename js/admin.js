@@ -421,7 +421,11 @@ async function processDraft(draft) {
   if (draft.ai) {
     // 마스크 안은 AI가 전부 새로 그린 곳이라, 원래 그림과 "거의 똑같은" 픽셀만 빼요 (구멍 방지)
     draft.canvas = extractGarment(draft.ai, Math.max(6, Math.round(+$("#adTol").value / 4)));
-    draft.hide = draft.ai.body ? extractHide({ ...draft.ai, hideSkin: ["bottom", "onepiece", "outer", "shoes", "socks"].includes(draft.kind) }, draft.canvas) : null;
+    draft.hide = draft.ai.body ? extractHide({
+      ...draft.ai,
+      hideSkin: ["bottom", "onepiece", "outer", "shoes", "socks"].includes(draft.kind),
+      nearOnly: !["shoes", "socks"].includes(draft.kind), // 신발은 원래 발 전체를 가림 (AI가 발을 살짝 옮겨 그림)
+    }, draft.canvas) : null;
     draft.warn = draft.ai.warn || [];
     let opaque = 0;
     const dd = draft.canvas.getContext("2d").getImageData(0, 0, draft.canvas.width, draft.canvas.height).data;
