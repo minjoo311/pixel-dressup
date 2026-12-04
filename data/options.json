@@ -730,6 +730,10 @@
       "outer": "knee",
       "shoes": "low",
       "socks": "crew"
-    }
+    },
+    "underwearRects": [
+      [47, 62, 82, 95],
+      [46, 95, 84, 120]
+    ]
   }
 }

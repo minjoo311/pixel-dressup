@@ -160,17 +160,22 @@ function loadB64(data) {
   });
 }
 
-// 다시 그릴 영역 안의 바디를 회색으로 덮어서 보냄 (원래 분홍 캐미솔 색에 끌려가지 않게)
-export function neutralize(base, maskObj, color = [128, 128, 132]) {
+// 다시 그릴 영역 안의 바디 + 속옷(캐미솔·반바지)을 회색으로 덮어서 보냄
+// (AI가 분홍 속옷 색에 끌려가지 않게. 결과는 다시 그린 영역 안만 쓰니까 바깥이 회색이어도 상관없음)
+export function neutralize(base, maskObj, { rects = null } = {}, color = [128, 128, 132]) {
   const c = document.createElement("canvas");
   c.width = base.width;
   c.height = base.height;
   const ctx = c.getContext("2d", { willReadFrequently: true });
   ctx.drawImage(base, 0, 0);
   const img = ctx.getImageData(0, 0, c.width, c.height);
+  const d = img.data, W = maskObj.W;
+  const inRect = (x, y) => (rects || []).some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
   for (let i = 0; i < maskObj.W * maskObj.H; i++) {
-    if (!maskObj.mask[i] || !img.data[i * 4 + 3]) continue;
-    img.data[i * 4] = color[0]; img.data[i * 4 + 1] = color[1]; img.data[i * 4 + 2] = color[2];
+    const p = i * 4;
+    if (!d[p + 3]) continue;
+    const x = i % W, y = (i / W) | 0;
+    if (maskObj.mask[i] || inRect(x, y)) { d[p] = color[0]; d[p + 1] = color[1]; d[p + 2] = color[2]; }
   }
   ctx.putImageData(img, 0, 0);
   return c;
@@ -265,7 +270,7 @@ export function extractGarment({ result, base, mask, palettes, body, protectRows
   const d = img.data;
   const b = base.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
   const bd = (body || base).getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
-  const zone = dilate(mask.mask, W, H, 1);
+  const zone = mask.mask;
   const dist = (i, arr) => Math.abs(d[i] - arr[i]) + Math.abs(d[i + 1] - arr[i + 1]) + Math.abs(d[i + 2] - arr[i + 2]);
   const dropped = new Uint8Array(W * H); // 1 = 맨살/머리로 판단해서 뺀 곳
 

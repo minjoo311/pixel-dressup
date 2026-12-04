@@ -935,7 +935,8 @@ async function generateOne({ token, cat, len, fit, prompt, name, tags, recolor, 
   const negative = /pink|rose|blush/i.test(prompt) ? o.negative : `${o.negative}, pink clothes, pastel pink`;
   const { image, usage } = await inpaint({
     token, description, negative, guidance: o.guidance,
-    base: o.neutralize === false ? base : neutralize(base, mk), mask, seed: Math.floor(Math.random() * 1e9),
+    base: o.neutralize === false ? base : neutralize(base, mk, { rects: layered ? null : (game.options().ai || {}).underwearRects }),
+    mask, seed: Math.floor(Math.random() * 1e9),
   });
   const draft = {
     key: Math.random().toString(36).slice(2),
