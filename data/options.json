@@ -252,7 +252,7 @@
           "cols": [44, 85],
           "body": true,
           "grow": 3,
-          "clip": [59, 102]
+          "clip": [59, 100]
         },
         {
           "rows": [60, 116],
@@ -371,6 +371,9 @@
       "jewelry": ", with a light pink camisole and light pink shorts",
       "accessory": ", with a light pink camisole and light pink shorts"
     },
-    "protectRows": 58
+    "protectRows": 58,
+    "dropRows": {
+      "top": [96, 191]
+    }
   }
 }

@@ -204,7 +204,7 @@ export function bodyPalettes(bodyCanvas) {
     for (let x = 0; x < W; x++) {
       const i = (y * W + x) * 4;
       if (!d[i + 3]) continue;
-      if (y >= Math.round(H * 0.63)) add(skin, i);                       // 다리
+      if (y >= Math.round(H * 0.63)) add(skin, i);                       // 다리·손
       else if (y < Math.round(H * 0.18)) add(hair, i);                   // 정수리 머리카락
     }
   }
@@ -217,7 +217,23 @@ function nearAny(r, g, b, pal, th) {
 }
 
 // 마스크 안에서, 원래 그림과 달라진 픽셀만 옷으로 남김
-export function extractGarment({ result, base, mask, palettes, protectRows = 0, keepHair = false }, tol = 40) {
+// - 원래 맨살/머리였던 자리에 AI가 다시 그린 맨살/머리는 뺌
+// - dropRows 구간(예: 상의일 때 반바지 자리)에서 원래 그림과 비슷한 색은 뺌
+// - 본체와 떨어진 작은 조각은 뺌
+function hsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  if (mx === mn) return [0, 0, l];
+  const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+  let h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s, l];
+}
+const skinish = (r, g, b) => {
+  const [h, s, l] = hsl(r, g, b);
+  return (h <= 45 || h >= 340) && s >= 0.12 && s <= 0.85 && l >= 0.38;
+};
+
+export function extractGarment({ result, base, mask, palettes, body, protectRows = 0, keepHair = false, dropRows = null, keepSmall = false }, tol = 40) {
   const W = base.width, H = base.height;
   const c = document.createElement("canvas");
   c.width = W;
@@ -228,37 +244,70 @@ export function extractGarment({ result, base, mask, palettes, protectRows = 0, 
   const img = ctx.getImageData(0, 0, W, H);
   const d = img.data;
   const b = base.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
+  const bd = (body || base).getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
   const zone = dilate(mask.mask, W, H, 1);
+  const dist = (i, arr) => Math.abs(d[i] - arr[i]) + Math.abs(d[i + 1] - arr[i + 1]) + Math.abs(d[i + 2] - arr[i + 2]);
+
   for (let i = 0; i < W * H; i++) {
     const p = i * 4;
     if (!zone[i] || d[p + 3] < 128) { d[p + 3] = 0; continue; }
     d[p + 3] = 255;
     const y = (i / W) | 0;
     if (y < protectRows) { d[p + 3] = 0; continue; }
-    if (b[p + 3]) {
-      const diff = Math.abs(d[p] - b[p]) + Math.abs(d[p + 1] - b[p + 1]) + Math.abs(d[p + 2] - b[p + 2]);
-      if (diff <= tol) { d[p + 3] = 0; continue; }
-    }
-    if (palettes && b[p + 3]) {
-      // AI가 다시 그린 맨살·머리카락은 옷이 아니니까 빼요 (밑의 원래 바디가 보이게)
-      if (nearAny(d[p], d[p + 1], d[p + 2], palettes.skin, 22)) { d[p + 3] = 0; continue; }
-      if (!keepHair && y < H * 0.45 && nearAny(d[p], d[p + 1], d[p + 2], palettes.hair, 22)) { d[p + 3] = 0; continue; }
+    if (b[p + 3] && dist(p, b) <= tol) { d[p + 3] = 0; continue; }
+    if (palettes && bd[p + 3]) {
+      const R = bd[p], G = bd[p + 1], B = bd[p + 2];
+      const wasSkin = nearAny(R, G, B, palettes.skin, 30);
+      const wasHair = !wasSkin && nearAny(R, G, B, palettes.hair, 30);
+      // 원래 맨살이던 곳 + 결과도 살색 + 크게 안 바뀜 → 다시 그린 맨살
+      if (wasSkin && skinish(d[p], d[p + 1], d[p + 2]) && dist(p, bd) < 90) { d[p + 3] = 0; continue; }
+      if (wasHair && !keepHair && dist(p, bd) < 90) { d[p + 3] = 0; continue; }
+      if (nearAny(d[p], d[p + 1], d[p + 2], palettes.skin, 18)) { d[p + 3] = 0; continue; }
+      if (!keepHair && y < H * 0.45 && nearAny(d[p], d[p + 1], d[p + 2], palettes.hair, 18)) { d[p + 3] = 0; continue; }
+      // 그대로 둘 옷(예: 반바지) 자리에 다시 그려진 비슷한 색
+      if (dropRows && y >= dropRows[0] && y <= dropRows[1] && dist(p, bd) < 70) { d[p + 3] = 0; continue; }
     }
   }
-  // 작은 점 제거
-  const seen = new Uint8Array(W * H);
-  for (let s = 0; s < W * H; s++) {
-    if (seen[s] || !d[s * 4 + 3]) continue;
-    const comp = [], stack = [s];
-    seen[s] = 1;
+
+  // 조각 정리: 가장 큰 덩어리 기준으로 너무 작은 조각은 제거
+  const seen = new Int32Array(W * H).fill(-1);
+  const comps = [];
+  for (let s0 = 0; s0 < W * H; s0++) {
+    if (seen[s0] >= 0 || !d[s0 * 4 + 3]) continue;
+    const comp = [], stack = [s0];
+    seen[s0] = comps.length;
     while (stack.length) {
       const q = stack.pop();
       comp.push(q);
       const x = q % W, y = (q / W) | 0;
-      const nb = [x > 0 ? q - 1 : -1, x < W - 1 ? q + 1 : -1, y > 0 ? q - W : -1, y < H - 1 ? q + W : -1];
-      for (const n of nb) if (n >= 0 && !seen[n] && d[n * 4 + 3]) { seen[n] = 1; stack.push(n); }
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy;
+          if ((!dx && !dy) || xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+          const n = yy * W + xx;
+          if (seen[n] < 0 && d[n * 4 + 3]) { seen[n] = comps.length; stack.push(n); }
+        }
+      }
     }
-    if (comp.length < 10) comp.forEach((q) => (d[q * 4 + 3] = 0));
+    comps.push(comp);
+  }
+  const biggest = comps.reduce((m, c2) => Math.max(m, c2.length), 0);
+  const minSize = keepSmall ? 6 : Math.max(12, Math.round(biggest * 0.06));
+  for (const comp of comps) if (comp.length < minSize) comp.forEach((q) => (d[q * 4 + 3] = 0));
+
+  // 안쪽 작은 구멍 메우기 (주변 색 평균)
+  for (let pass = 0; pass < 2; pass++) {
+    for (let y = 1; y < H - 1; y++) {
+      for (let x = 1; x < W - 1; x++) {
+        const i = y * W + x, p = i * 4;
+        if (d[p + 3] || !zone[i]) continue;
+        const nb = [i - 1, i + 1, i - W, i + W].filter((n) => d[n * 4 + 3]);
+        if (nb.length >= 3) {
+          for (let k = 0; k < 3; k++) d[p + k] = Math.round(nb.reduce((a, n) => a + d[n * 4 + k], 0) / nb.length);
+          d[p + 3] = 255;
+        }
+      }
+    }
   }
   ctx.putImageData(img, 0, 0);
   return c;

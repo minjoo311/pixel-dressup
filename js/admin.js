@@ -777,6 +777,7 @@ function aiOpt() {
     hints: o.hints || {},
     context: o.context || {},
     protectRows: o.protectRows || 0,
+    dropRows: o.dropRows || {},
   };
 }
 
@@ -882,7 +883,8 @@ async function generateAll() {
   const base = aiBase();
   const mk = currentMask();
   const mask = maskCanvas(mk);
-  const palettes = bodyPalettes(game.referenceCanvas());
+  const bodyRef = game.referenceCanvas();
+  const palettes = bodyPalettes(bodyRef);
   const jobs = [];
   for (const line of lines) for (let k = 0; k < count; k++) jobs.push({ line, k });
 
@@ -910,14 +912,17 @@ async function generateAll() {
         name: job.line.slice(0, 28) + (count > 1 ? ` ${job.k + 1}` : ""),
         mode: "ai", fit, recolor: true, variant: null,
         ai: {
-          result: image, base, mask: mk, palettes,
+          result: image, base, mask: mk, palettes, body: bodyRef,
           protectRows: cat === "accessory" ? 0 : o.protectRows,
           keepHair: cat === "accessory",
+          dropRows: (o.dropRows || {})[cat] || null,
+          keepSmall: ["jewelry", "accessory", "bag"].includes(cat),
           warn: [`AI 생성: "${item}"`],
         },
       };
       await processDraft(draft);
       drafts.push(draft);
+      window.__pcLastAI = draft.ai; // 점검용
       renderDrafts();
       aiStatusMsg(`${done + failed}/${jobs.length} 완료${failed ? ` (실패 ${failed})` : ""}${usageText(usage)}`);
       game.sound.play("equip");
