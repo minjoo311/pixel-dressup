@@ -4,7 +4,7 @@
 // - 이 기기(IndexedDB)에 바로 저장 → 게임에 즉시 반영
 // - GitHub 토큰을 넣으면 "온라인 저장" → 커밋 1개로 올리고 Vercel이 자동 배포 (모든 기기에서 보임)
 import { $, el, esc, idb, store, toCanvas, canvasToBlob, blobToBase64, hexToInt, thumb, bbox } from "./util.js";
-import { aiToken, buildMask, maskCanvas, maskOverlay, getBalance, inpaint, extractGarment } from "./ai.js";
+import { aiToken, buildMask, maskCanvas, maskOverlay, getBalance, inpaint, extractGarment, bodyPalettes } from "./ai.js";
 
 const GH_KEY = "pixelcloset.v1.github";
 // 크기는 게임 설정에서 받아와요
@@ -406,7 +406,8 @@ async function processDraft(draft) {
   const bg = draft.kind === "bg";
   const warn = [];
   if (draft.ai) {
-    draft.canvas = extractGarment(draft.ai, +$("#adTol").value);
+    // 마스크 안은 AI가 전부 새로 그린 곳이라, 원래 그림과 "거의 똑같은" 픽셀만 빼요 (구멍 방지)
+    draft.canvas = extractGarment(draft.ai, Math.max(6, Math.round(+$("#adTol").value / 4)));
     draft.warn = draft.ai.warn || [];
     let opaque = 0;
     const dd = draft.canvas.getContext("2d").getImageData(0, 0, draft.canvas.width, draft.canvas.height).data;
@@ -774,6 +775,8 @@ function aiOpt() {
     fitGrow: o.fitGrow || { fitted: 0, regular: 1, loose: 3 },
     masks: o.masks || {},
     hints: o.hints || {},
+    context: o.context || {},
+    protectRows: o.protectRows || 0,
   };
 }
 
@@ -879,6 +882,7 @@ async function generateAll() {
   const base = aiBase();
   const mk = currentMask();
   const mask = maskCanvas(mk);
+  const palettes = bodyPalettes(game.referenceCanvas());
   const jobs = [];
   for (const line of lines) for (let k = 0; k < count; k++) jobs.push({ line, k });
 
@@ -891,7 +895,9 @@ async function generateAll() {
   const run = async (job) => {
     const fitWord = o.fitWords[fit] ? `${o.fitWords[fit]} ` : "";
     const item = `${fitWord}${job.line}`;
-    const description = o.basePrompt.includes("{item}") ? o.basePrompt.replace("{item}", item) : `${o.basePrompt}, wearing ${item}`;
+    const ctx = o.context[cat] || "";
+    const tpl = o.basePrompt.includes("{item}") ? o.basePrompt : `${o.basePrompt}, wearing {item}{context}`;
+    const description = (tpl.includes("{context}") ? tpl.replace("{context}", ctx) : tpl + ctx).replace("{item}", item);
     try {
       const { image, usage } = await inpaint({
         token, description, negative: o.negative, guidance: o.guidance,
@@ -903,7 +909,12 @@ async function generateAll() {
         kind: cat, image: null,
         name: job.line.slice(0, 28) + (count > 1 ? ` ${job.k + 1}` : ""),
         mode: "ai", fit, recolor: true, variant: null,
-        ai: { result: image, base, mask: mk, warn: [`AI 생성: "${item}"`] },
+        ai: {
+          result: image, base, mask: mk, palettes,
+          protectRows: cat === "accessory" ? 0 : o.protectRows,
+          keepHair: cat === "accessory",
+          warn: [`AI 생성: "${item}"`],
+        },
       };
       await processDraft(draft);
       drafts.push(draft);

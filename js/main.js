@@ -110,6 +110,71 @@ function paletteSwap(src, fromHex, toHex) {
   return c;
 }
 
+// 염색(colorize): 원래 명암(밝기 차이)은 살리고 색만 목표 색으로 바꿔요.
+// 흰 옷 → 빨강처럼 원래 색과 상관없이 매끄럽게 칠해져요.
+const lumStats = new Map();
+function lumOf(r, g, b) { return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
+function itemLumStats(key, source) {
+  if (lumStats.has(key)) return lumStats.get(key);
+  const d = pixels(source).data;
+  let sum = 0, n = 0, sq = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const L = lumOf(d[i], d[i + 1], d[i + 2]);
+    if (L < 0.22) continue; // 외곽선 제외
+    sum += L; sq += L * L; n++;
+  }
+  const mean = n ? sum / n : 0.5;
+  const std = n ? Math.sqrt(Math.max(0, sq / n - mean * mean)) : 0.1;
+  const v = { mean, std };
+  lumStats.set(key, v);
+  return v;
+}
+const colorizeCache = new Map();
+function colorizeSource(key, source, hex) {
+  if (!source || !hex) return source;
+  const k = `${key}|${hex}`;
+  if (colorizeCache.has(k)) return colorizeCache.get(k);
+  const { mean, std } = itemLumStats(key, source);
+  const [th, ts, tl] = hexToHsl(hex);
+  // 명암 폭이 좁은 옷(흰 티 등)은 대비를 조금 키워서 입체감 유지
+  const gain = Math.max(1, Math.min(2.2, 0.12 / Math.max(0.02, std)));
+  const c = toCanvas(source);
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  const img = ctx.getImageData(0, 0, c.width, c.height);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const L = lumOf(d[i], d[i + 1], d[i + 2]);
+    let nl, ns;
+    if (L < 0.22) {
+      // 외곽선: 어둡게 유지하되 목표 색으로 살짝 물들임
+      nl = Math.min(tl, 0.12 + L * 0.6);
+      ns = ts * 0.45;
+    } else {
+      let dl = L - mean;
+      if (dl > 0) dl *= 0.5; // 하이라이트가 하얗게 튀지 않게
+      nl = Math.max(0.05, Math.min(0.9, tl + dl * gain));
+      ns = ts * (1 - Math.abs(nl - 0.5) * 0.5);
+    }
+    const [r, g, b] = hslToRgb(th, clamp01(ns), clamp01(nl));
+    d[i] = r; d[i + 1] = g; d[i + 2] = b;
+  }
+  ctx.putImageData(img, 0, 0);
+  if (colorizeCache.size > 400) colorizeCache.clear();
+  colorizeCache.set(k, c);
+  return c;
+}
+
+// 입은 옷 한 벌의 최종 그림 (염색 → 미세조정)
+function entrySource(e, src) {
+  const base = getImg(src);
+  if (!base) return null;
+  const tinted = e.color ? colorizeSource(src, base, e.color) : base;
+  return recolorSource(e.color ? `${src}|c${e.color}` : src, tinted, e.hue, e.sat, e.light);
+}
+const paintEntry = (e, hex) => Object.assign(e, { color: hex, hue: 0, sat: 0, light: 0 });
+
 const avgCache = new Map();
 function avgHsl(src) {
   if (avgCache.has(src)) return avgCache.get(src);
@@ -138,7 +203,6 @@ function shiftTo(avg, hex) {
     light: Math.round(Math.max(-60, Math.min(60, (tl - al) * 100))),
   };
 }
-const itemShift = (it, hex) => shiftTo(avgHsl(it.src), hex);
 
 // ================================================================ body types (자동 변형)
 const bodyTypes = () => OPT.bodyTypes || [{ id: "regular", name: "보통", warp: [] }];
@@ -281,7 +345,7 @@ function itemLayer(e, st, srcOverride) {
   if (!it) return null;
   const vsrc = !srcOverride && VARIANTS[it.id] && VARIANTS[it.id][st.bodyType];
   const src = srcOverride || vsrc || it.src;
-  const colored = recolorSource(src, getImg(src), e.hue, e.sat, e.light);
+  const colored = entrySource(e, src);
   return vsrc ? colored : warp(colored, st.bodyType);
 }
 
@@ -678,7 +742,7 @@ function randomize() {
   for (const e of state.worn) {
     const it = ITEM_BY_ID[e.id];
     if (it && it.recolor !== false && chance(0.35)) {
-      Object.assign(e, itemShift(it, OPT.colorPresets[Math.floor(Math.random() * OPT.colorPresets.length)]));
+      paintEntry(e, OPT.colorPresets[Math.floor(Math.random() * OPT.colorPresets.length)]);
     }
   }
   ui.bounceAt = performance.now();
@@ -740,7 +804,7 @@ function paintAt(sx, sy) {
       addPuff(sx, sy);
       return;
     }
-    Object.assign(hit.entry, itemShift(it, ui.paintColor));
+    paintEntry(hit.entry, ui.paintColor);
   }
   sound.play("paint");
   addSplash(sx, sy, ui.paintColor);
@@ -1092,10 +1156,10 @@ function renderLayers(box, flashId) {
       sub = "헤어";
     } else {
       const it = ITEM_BY_ID[e.id];
-      const c = recolorSource(it.src, getImg(it.src), e.hue, e.sat, e.light);
+      const c = entrySource(e, it.src);
       t.append(thumb(c, bbox(getImg(it.src)), 32));
       name = it.name;
-      sub = CAT_BY_KEY[it.category].name + (e.hue || e.sat || e.light ? " · 색 변경" : "");
+      sub = CAT_BY_KEY[it.category].name + (e.color || e.hue || e.sat || e.light ? " · 색 변경" : "");
     }
     row.append(t);
     row.append(el("div", "name", `<b>${esc(name)}</b><small>${esc(sub)}</small>`));
@@ -1176,7 +1240,7 @@ function openColor(index) {
   pres.innerHTML = "";
   for (const hex of OPT.colorPresets) {
     pres.append(swatch(hex, false, () => {
-      Object.assign(e, itemShift(it, hex));
+      paintEntry(e, hex);
       sound.play("color");
       syncColor();
     }, hex));
@@ -1194,7 +1258,7 @@ function syncColor() {
   $("#lightIn").value = e.light || 0;
   const t = $("#colorThumb");
   const base = getImg(it.src);
-  const src = recolorSource(it.src, base, e.hue, e.sat, e.light);
+  const src = entrySource(e, it.src);
   const b = bbox(base);
   if (b && src) {
     t.width = b.w; t.height = b.h;
@@ -1220,9 +1284,16 @@ function bindColorSheet() {
     $(s).addEventListener("input", onInput);
     $(s).addEventListener("change", () => sound.play("color"));
   });
+  $("#colorCustom").addEventListener("input", (ev) => {
+    const e = state.worn[ui.colorIndex];
+    if (!e) return;
+    paintEntry(e, ev.target.value);
+    syncColor();
+  });
+  $("#colorCustom").addEventListener("change", () => sound.play("color"));
   $("#colorReset").onclick = () => {
     const e = state.worn[ui.colorIndex];
-    if (e) Object.assign(e, { hue: 0, sat: 0, light: 0 });
+    if (e) { Object.assign(e, { hue: 0, sat: 0, light: 0 }); delete e.color; }
     sound.play("unequip");
     syncColor();
   };

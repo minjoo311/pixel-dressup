@@ -232,7 +232,7 @@
     "avatarY": 46
   },
   "ai": {
-    "basePrompt": "full body pixel art of a cute girl with wavy blonde hair in a low side ponytail, standing straight, front view, arms at her sides, wearing {item}",
+    "basePrompt": "full body pixel art of a cute girl with wavy blonde hair in a low side ponytail, standing straight, front view, arms at her sides, wearing {item}{context}",
     "negative": "nude, naked, extra arms, extra legs, deformed, background scenery, text, watermark",
     "guidance": 6,
     "fitWords": {
@@ -248,23 +248,38 @@
     "masks": {
       "top": [
         {
-          "rows": [60, 114],
+          "rows": [60, 101],
+          "cols": [44, 85],
           "body": true,
           "grow": 3,
-          "clip": [59, 116]
+          "clip": [59, 102]
+        },
+        {
+          "rows": [60, 116],
+          "cols": [0, 47],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 117]
+        },
+        {
+          "rows": [60, 116],
+          "cols": [82, 127],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 117]
         }
       ],
       "bottom": [
         {
-          "rows": [97, 182],
+          "rows": [96, 182],
           "cols": [46, 83],
           "body": true,
-          "grow": 3,
-          "clip": [96, 183],
-          "clipCols": [43, 86]
+          "grow": 2,
+          "clip": [95, 183],
+          "clipCols": [46, 84]
         },
         {
-          "flare": [98, 182, 19, 12]
+          "flare": [98, 182, 18, 12]
         }
       ],
       "onepiece": [
@@ -343,6 +358,19 @@
       "bag": "예: small black leather shoulder bag at her side",
       "jewelry": "예: thin gold necklace with a pearl pendant",
       "accessory": "예: red wool beret hat"
-    }
+    },
+    "context": {
+      "top": " and light pink pajama shorts",
+      "bottom": ", with a light pink camisole top",
+      "onepiece": "",
+      "outer": " over a light pink camisole and light pink shorts",
+      "shoes": ", with a light pink camisole and light pink shorts",
+      "socks": ", with a light pink camisole and light pink shorts",
+      "belt": ", with a light pink camisole and light pink shorts",
+      "bag": ", with a light pink camisole and light pink shorts",
+      "jewelry": ", with a light pink camisole and light pink shorts",
+      "accessory": ", with a light pink camisole and light pink shorts"
+    },
+    "protectRows": 58
   }
 }

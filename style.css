@@ -639,3 +639,6 @@ body.recording .btn.rec .icon { filter: invert(1); }
 #aiStatus { font-weight: 700; color: var(--ink); }
 #aiGo:disabled { opacity: .5; }
 @media (max-width: 380px) { .ai-grid { grid-template-columns: 1fr; } .ai-mask { justify-self: center; } }
+
+.small-note { font-size: 10px; margin: 10px 0 2px; }
+#colorBody .color-pick { margin-bottom: 4px; }

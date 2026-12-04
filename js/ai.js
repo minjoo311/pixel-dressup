@@ -189,8 +189,35 @@ export async function inpaint({ token, description, negative, guidance, base, ma
 }
 
 // ---------------------------------------------------------------- extraction
+// 바디 그림에서 피부색·머리색 팔레트를 뽑아요 (AI가 다시 그린 피부/머리는 옷에서 빼려고)
+export function bodyPalettes(bodyCanvas) {
+  const W = bodyCanvas.width, H = bodyCanvas.height;
+  const d = bodyCanvas.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
+  const skin = new Map(), hair = new Map();
+  const add = (map, i) => {
+    const r = d[i], g = d[i + 1], b = d[i + 2];
+    const L = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    if (L < 0.35) return; // 어두운 외곽선은 옷에도 있으니 제외
+    map.set((r << 16) | (g << 8) | b, [r, g, b]);
+  };
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      if (!d[i + 3]) continue;
+      if (y >= Math.round(H * 0.63)) add(skin, i);                       // 다리
+      else if (y < Math.round(H * 0.18)) add(hair, i);                   // 정수리 머리카락
+    }
+  }
+  return { skin: [...skin.values()], hair: [...hair.values()] };
+}
+
+function nearAny(r, g, b, pal, th) {
+  for (const c of pal) if (Math.abs(r - c[0]) + Math.abs(g - c[1]) + Math.abs(b - c[2]) < th) return true;
+  return false;
+}
+
 // 마스크 안에서, 원래 그림과 달라진 픽셀만 옷으로 남김
-export function extractGarment({ result, base, mask }, tol = 40) {
+export function extractGarment({ result, base, mask, palettes, protectRows = 0, keepHair = false }, tol = 40) {
   const W = base.width, H = base.height;
   const c = document.createElement("canvas");
   c.width = W;
@@ -206,9 +233,16 @@ export function extractGarment({ result, base, mask }, tol = 40) {
     const p = i * 4;
     if (!zone[i] || d[p + 3] < 128) { d[p + 3] = 0; continue; }
     d[p + 3] = 255;
+    const y = (i / W) | 0;
+    if (y < protectRows) { d[p + 3] = 0; continue; }
     if (b[p + 3]) {
       const diff = Math.abs(d[p] - b[p]) + Math.abs(d[p + 1] - b[p + 1]) + Math.abs(d[p + 2] - b[p + 2]);
-      if (diff <= tol) d[p + 3] = 0;
+      if (diff <= tol) { d[p + 3] = 0; continue; }
+    }
+    if (palettes && b[p + 3]) {
+      // AI가 다시 그린 맨살·머리카락은 옷이 아니니까 빼요 (밑의 원래 바디가 보이게)
+      if (nearAny(d[p], d[p + 1], d[p + 2], palettes.skin, 22)) { d[p + 3] = 0; continue; }
+      if (!keepHair && y < H * 0.45 && nearAny(d[p], d[p + 1], d[p + 2], palettes.hair, 22)) { d[p + 3] = 0; continue; }
     }
   }
   // 작은 점 제거
@@ -224,7 +258,7 @@ export function extractGarment({ result, base, mask }, tol = 40) {
       const nb = [x > 0 ? q - 1 : -1, x < W - 1 ? q + 1 : -1, y > 0 ? q - W : -1, y < H - 1 ? q + W : -1];
       for (const n of nb) if (n >= 0 && !seen[n] && d[n * 4 + 3]) { seen[n] = 1; stack.push(n); }
     }
-    if (comp.length < 6) comp.forEach((q) => (d[q * 4 + 3] = 0));
+    if (comp.length < 10) comp.forEach((q) => (d[q * 4 + 3] = 0));
   }
   ctx.putImageData(img, 0, 0);
   return c;
