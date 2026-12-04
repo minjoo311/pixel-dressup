@@ -676,7 +676,10 @@
       "belt": "",
       "bag": "",
       "jewelry": "",
-      "accessory": ""
+      "accessory": "",
+      "top:long": "",
+      "top:crop": ", with shorts",
+      "top:regular": ", with shorts"
     },
     "protectRows": 58,
     "dropRows": {
