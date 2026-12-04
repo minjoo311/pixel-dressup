@@ -359,7 +359,29 @@ function hiddenSet(worn) {
 }
 
 // 그려지는 순서대로 레이어 목록 (히트 테스트에도 사용)
-function layerStack(st, { blink = false, faceOverride = null, extra = null } = {}) {
+// 옷이 가리는 바디 부분 숨기기 (AI가 옷을 몸보다 좁게 그린 경우 원래 몸이 삐져나오지 않게)
+const hideCache = new Map();
+function maskedBody(st, hides) {
+  const body = bodyLayer(st);
+  if (!body || !hides.length) return body;
+  const key = `${st.bodyType}|${st.skin}|${hides.map((h) => (typeof h === "string" ? h : "x")).join(",")}`;
+  const cacheable = hides.every((h) => typeof h === "string");
+  if (cacheable && hideCache.has(key)) return hideCache.get(key);
+  const c = toCanvas(body);
+  const ctx = c.getContext("2d");
+  ctx.globalCompositeOperation = "destination-out";
+  for (const h of hides) {
+    const m = typeof h === "string" ? warp(getImg(h), st.bodyType) : h;
+    if (m) ctx.drawImage(m, 0, 0);
+  }
+  if (cacheable) {
+    if (hideCache.size > 60) hideCache.clear();
+    hideCache.set(key, c);
+  }
+  return c;
+}
+
+function layerStack(st, { blink = false, faceOverride = null, extra = null, extraHide = null } = {}) {
   const out = [];
   const hidden = hiddenSet(st.worn);
   const face = findBy(OPT.faces, faceOverride || st.face);
@@ -371,7 +393,9 @@ function layerStack(st, { blink = false, faceOverride = null, extra = null } = {
         .forEach((l) => out.push({ kind: "item", entry: e, canvas: itemLayer(e, st, l.src) }));
     }
   }
-  out.push({ kind: "body", canvas: bodyLayer(st) });
+  const hides = st.worn.map((e) => ITEM_BY_ID[e.id]).filter((it) => it && it.hide && !hidden.has(it.category)).map((it) => it.hide);
+  if (extraHide) hides.push(extraHide);
+  out.push({ kind: "body", canvas: maskedBody(st, hides) });
   out.push({ kind: "body", canvas: underwearLayer(st) });
   out.push({ kind: "face", canvas: warp(getImg(blink && face.blink ? face.blink : face.src), st.bodyType) });
   for (const e of st.worn) {
@@ -870,9 +894,10 @@ async function loadManifest() {
   }
 }
 
-const localURL = (rec) => {
-  if (!objectURLs.has(rec.id + rec.createdAt)) objectURLs.set(rec.id + rec.createdAt, URL.createObjectURL(rec.blob));
-  return objectURLs.get(rec.id + rec.createdAt);
+const localURL = (rec, field = "blob") => {
+  const k = rec.id + rec.createdAt + field;
+  if (!objectURLs.has(k)) objectURLs.set(k, URL.createObjectURL(rec[field]));
+  return objectURLs.get(k);
 };
 
 function buildRegistry() {
@@ -882,7 +907,7 @@ function buildRegistry() {
     ...MANIFEST.variants.map((v) => `var_${v.item}__${v.body}`),
   ]);
   const localItems = LOCALS.filter((r) => r.kind === "item" && !onlineIds.has(r.id))
-    .map((r) => ({ id: r.id, ...r.data, src: localURL(r), custom: true }));
+    .map((r) => ({ id: r.id, ...r.data, src: localURL(r), ...(r.hideBlob ? { hide: localURL(r, "hideBlob") } : {}), custom: true }));
   const localBgs = LOCALS.filter((r) => r.kind === "background" && !onlineIds.has(r.id))
     .map((r) => ({ id: r.id, ...r.data, src: localURL(r), custom: true }));
   ITEMS = [...BASE_ITEMS, ...MANIFEST.items.map((i) => ({ ...i, custom: true })), ...localItems];
@@ -897,7 +922,7 @@ function buildRegistry() {
 
 async function loadAllImages() {
   const srcs = [
-    ...ITEMS.flatMap((i) => [i.src, ...(i.extraLayers || []).map((l) => l.src)]),
+    ...ITEMS.flatMap((i) => [i.src, i.hide, ...(i.extraLayers || []).map((l) => l.src)].filter(Boolean)),
     ...OPT.backgrounds.map((b) => b.src),
     ...Object.values(VARIANTS).flatMap((v) => Object.values(v)),
   ];
@@ -955,7 +980,7 @@ function referenceCanvas({ withWorn = false } = {}) {
 }
 
 // 관리 화면 미리보기: 지금 코디 위에 새 그림을 얹어서
-function previewWith(layer, kind, variant) {
+function previewWith(layer, kind, variant, hide = null) {
   const st = { ...state, worn: [...state.worn] };
   if (kind === "bg") {
     const c = document.createElement("canvas");
@@ -975,7 +1000,7 @@ function previewWith(layer, kind, variant) {
   const ctx = c.getContext("2d");
   const bg = getImg(findBy(OPT.backgrounds, st.background).src);
   if (bg) ctx.drawImage(bg, 0, 0);
-  composeAvatar(avCtx, st, { extra: variant ? layer : warp(layer, st.bodyType) });
+  composeAvatar(avCtx, st, { extra: variant ? layer : warp(layer, st.bodyType), extraHide: hide ? warp(hide, st.bodyType) : null });
   ctx.drawImage(avCanvas, AV_X, AV_Y);
   return c;
 }

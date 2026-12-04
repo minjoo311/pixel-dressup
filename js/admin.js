@@ -4,7 +4,7 @@
 // - 이 기기(IndexedDB)에 바로 저장 → 게임에 즉시 반영
 // - GitHub 토큰을 넣으면 "온라인 저장" → 커밋 1개로 올리고 Vercel이 자동 배포 (모든 기기에서 보임)
 import { $, el, esc, idb, store, toCanvas, canvasToBlob, blobToBase64, hexToInt, thumb, bbox } from "./util.js";
-import { aiToken, buildMask, maskCanvas, maskOverlay, getBalance, inpaint, extractGarment, bodyPalettes } from "./ai.js";
+import { aiToken, buildMask, maskCanvas, maskOverlay, getBalance, inpaint, extractGarment, extractHide, bodyPalettes } from "./ai.js";
 
 const GH_KEY = "pixelcloset.v1.github";
 // 크기는 게임 설정에서 받아와요
@@ -408,6 +408,7 @@ async function processDraft(draft) {
   if (draft.ai) {
     // 마스크 안은 AI가 전부 새로 그린 곳이라, 원래 그림과 "거의 똑같은" 픽셀만 빼요 (구멍 방지)
     draft.canvas = extractGarment(draft.ai, Math.max(6, Math.round(+$("#adTol").value / 4)));
+    draft.hide = draft.ai.body ? extractHide({ ...draft.ai, hideSkin: ["bottom", "onepiece", "outer", "shoes", "socks"].includes(draft.kind) }, draft.canvas) : null;
     draft.warn = draft.ai.warn || [];
     let opaque = 0;
     const dd = draft.canvas.getContext("2d").getImageData(0, 0, draft.canvas.width, draft.canvas.height).data;
@@ -483,7 +484,7 @@ function renderDrafts() {
     const raw = el("div", "checker");
     raw.append(thumb(d.canvas, bbox(d.canvas) || { x: 0, y: 0, w: d.canvas.width, h: d.canvas.height }, 80));
     const on = el("div", "checker");
-    on.append(thumb(game.previewWith(d.canvas, d.kind, d.variant), { x: 0, y: 0, w: S().STAGE_W, h: S().STAGE_H }, 120));
+    on.append(thumb(game.previewWith(d.canvas, d.kind, d.variant, d.hide), { x: 0, y: 0, w: S().STAGE_W, h: S().STAGE_H }, 120));
     pv.append(raw, on);
     card.append(pv);
 
@@ -550,6 +551,7 @@ async function addDrafts(list) {
       };
     }
     Object.assign(rec, { blob, published: false, createdAt: Date.now() });
+    if (d.hide && rec.kind === "item") rec.hideBlob = await canvasToBlob(d.hide);
     await idb.put(rec);
     n++;
   }
@@ -740,7 +742,12 @@ async function publish() {
       } else {
         path = `assets/custom/${r.data.category}/${r.id}.png`;
         manifest.items = manifest.items.filter((x) => x.id !== r.id);
-        manifest.items.push({ id: r.id, ...r.data, src: path });
+        const entry = { id: r.id, ...r.data, src: path };
+        if (r.hideBlob) {
+          entry.hide = `assets/custom/${r.data.category}/${r.id}_hide.png`;
+          files.push({ path: entry.hide, b64: await blobToBase64(r.hideBlob) });
+        }
+        manifest.items.push(entry);
       }
       files.push({ path, b64 });
     }
