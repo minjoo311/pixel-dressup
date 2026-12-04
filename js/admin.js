@@ -808,6 +808,7 @@ function aiOpt() {
     dropRows: o.dropRows || {},
     lengthOptions: o.lengthOptions || {},
     lengthDefault: o.lengthDefault || {},
+    cut: o.cut || {},
   };
 }
 
@@ -948,6 +949,7 @@ async function generateOne({ token, cat, len, fit, prompt, name, tags, recolor, 
       protectRows: cat === "accessory" ? 0 : o.protectRows,
       keepHair: cat === "accessory",
       dropRows,
+      cut: (o.cut || {})[key] || (o.cut || {})[cat] || null,
       keepSmall: ["jewelry", "accessory", "bag"].includes(cat),
       warn: [`AI 생성: "${item}"`],
     },

@@ -258,7 +258,7 @@ const skinish = (r, g, b) => {
   return (h <= 45 || h >= 340) && s >= 0.12 && s <= 0.85 && l >= 0.38;
 };
 
-export function extractGarment({ result, base, mask, palettes, body, protectRows = 0, keepHair = false, dropRows = null, keepSmall = false }, tol = 40) {
+export function extractGarment({ result, base, mask, palettes, body, protectRows = 0, keepHair = false, dropRows = null, keepSmall = false, cut = null }, tol = 40) {
   const W = base.width, H = base.height;
   const c = document.createElement("canvas");
   c.width = W;
@@ -309,6 +309,8 @@ export function extractGarment({ result, base, mask, palettes, body, protectRows
     d[p + 3] = 255;
     const y = (i / W) | 0, x = i % W;
     if (y < protectRows) { d[p + 3] = 0; continue; }
+    // 기장별로 옷이 있을 수 없는 구역은 무조건 잘라냄 (예: 기본 상의 → 허리 아래 몸통)
+    if (cut && cut.some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1)) { d[p + 3] = 0; continue; }
     if (b[p + 3] && dist(p, b) <= tol) { d[p + 3] = 0; continue; }
     if (palettes) {
       // 다시 그려진 맨살: 살색이고, 근처 원래 맨살과 거의 같은 색
