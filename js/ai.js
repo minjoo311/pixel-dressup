@@ -316,7 +316,7 @@ export function extractGarment({ result, base, mask, palettes, body, protectRows
     if (Math.abs(d[p] - 128) + Math.abs(d[p + 1] - 128) + Math.abs(d[p + 2] - 132) <= 14) { d[p + 3] = 0; continue; }
     if (palettes) {
       // 다시 그려진 맨살: 살색이고, 근처 원래 맨살과 거의 같은 색
-      if (skinish(d[p], d[p + 1], d[p + 2]) && nearDist(p, x, y, isSkin) < 45) { d[p + 3] = 0; dropped[i] = 1; continue; }
+      if (skinish(d[p], d[p + 1], d[p + 2]) && nearDist(p, x, y, isSkin) < 28) { d[p + 3] = 0; dropped[i] = 1; continue; }
       if (!keepHair && y < H * 0.45 && nearDist(p, x, y, isHair) < 45) { d[p + 3] = 0; dropped[i] = 1; continue; }
       // 그대로 둘 옷(예: 반바지) 자리에 다시 그려진 비슷한 색
       if (dropRows && bd[p + 3] && y >= dropRows[0] && y <= dropRows[1] && dist(p, bd) < 70) { d[p + 3] = 0; continue; }
