@@ -1205,65 +1205,65 @@
    "cat": "bag",
    "fit": "regular",
    "name": "미니 숄더백",
-   "prompt": "small black leather shoulder bag held at her side",
+   "prompt": "a small black leather handbag held in her right hand, the bag hangs beside her right thigh",
    "tags": [
     "spring",
     "summer",
     "fall",
     "winter"
    ],
-   "minPixels": 60
+   "minPixels": 150
   },
   {
    "id": "g02",
    "cat": "bag",
    "fit": "regular",
    "name": "토트백",
-   "prompt": "brown leather tote bag held in her hand",
+   "prompt": "a large brown leather tote bag held in her right hand, the bag hangs beside her right thigh",
    "tags": [
     "spring",
     "summer",
     "fall",
     "winter"
    ],
-   "minPixels": 60
+   "minPixels": 150
   },
   {
    "id": "g03",
    "cat": "bag",
    "fit": "regular",
    "name": "에코백",
-   "prompt": "white canvas tote bag hanging at her side",
+   "prompt": "a white canvas tote bag held in her right hand, the bag hangs beside her right thigh",
    "tags": [
     "spring",
     "summer"
    ],
-   "minPixels": 60
+   "minPixels": 150
   },
   {
    "id": "g04",
    "cat": "bag",
    "fit": "regular",
    "name": "라탄 바구니백",
-   "prompt": "woven rattan basket bag held in her hand",
+   "prompt": "a round woven rattan basket bag held in her right hand, beside her right thigh",
    "tags": [
     "summer"
    ],
-   "minPixels": 60
+   "minPixels": 150
   },
   {
    "id": "g05",
    "cat": "bag",
    "fit": "regular",
    "name": "퀼팅 체인백",
-   "prompt": "pink quilted chain shoulder bag at her side",
+   "prompt": "a pink quilted handbag with a gold chain held in her right hand, beside her right thigh",
    "tags": [
     "spring",
     "summer",
     "fall",
     "winter"
    ],
-   "minPixels": 60
+   "minPixels": 150
   },
   {
    "id": "w01",
