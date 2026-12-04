@@ -232,9 +232,9 @@
     "avatarY": 46
   },
   "ai": {
-    "basePrompt": "full body pixel art of a cute girl with wavy blonde hair in a low side ponytail, standing straight, front view, arms at her sides, wearing {item}{context}",
+    "basePrompt": "full body pixel art of a cute girl with wavy blonde hair in a low side ponytail, standing straight, front view, arms at her sides. She is wearing {item}{context}",
     "negative": "nude, naked, extra arms, extra legs, deformed, background scenery, text, watermark",
-    "guidance": 6,
+    "guidance": 8,
     "fitWords": {
       "fitted": "slim fit",
       "regular": "",
@@ -360,16 +360,16 @@
       "accessory": "예: red wool beret hat"
     },
     "context": {
-      "top": " and light pink pajama shorts",
-      "bottom": ", with a light pink camisole top",
+      "top": ", with shorts",
+      "bottom": ", with a camisole top",
       "onepiece": "",
-      "outer": " over a light pink camisole and light pink shorts",
-      "shoes": ", with a light pink camisole and light pink shorts",
-      "socks": ", with a light pink camisole and light pink shorts",
-      "belt": ", with a light pink camisole and light pink shorts",
-      "bag": ", with a light pink camisole and light pink shorts",
-      "jewelry": ", with a light pink camisole and light pink shorts",
-      "accessory": ", with a light pink camisole and light pink shorts"
+      "outer": "",
+      "shoes": "",
+      "socks": "",
+      "belt": "",
+      "bag": "",
+      "jewelry": "",
+      "accessory": ""
     },
     "protectRows": 58,
     "dropRows": {

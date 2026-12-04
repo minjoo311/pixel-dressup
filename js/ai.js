@@ -204,8 +204,12 @@ export function bodyPalettes(bodyCanvas) {
     for (let x = 0; x < W; x++) {
       const i = (y * W + x) * 4;
       if (!d[i + 3]) continue;
-      if (y >= Math.round(H * 0.63)) add(skin, i);                       // 다리·손
-      else if (y < Math.round(H * 0.18)) add(hair, i);                   // 정수리 머리카락
+      const fx = x / W, fy = y / H;
+      if (fy < 0.18) { add(hair, i); continue; }                        // 정수리 머리카락
+      // 피부: 다리·손, 팔(몸통 바깥쪽), 얼굴 가운데 — 살색인 것만
+      const arm = (fx < 0.36 || fx > 0.65) && fy > 0.3 && fy < 0.68;
+      const face = fx > 0.41 && fx < 0.6 && fy > 0.19 && fy < 0.3;
+      if ((fy >= 0.62 || arm || face) && skinish(d[i], d[i + 1], d[i + 2])) add(skin, i);
     }
   }
   return { skin: [...skin.values()], hair: [...hair.values()] };
@@ -247,7 +251,7 @@ export function extractGarment({ result, base, mask, palettes, body, protectRows
   const bd = (body || base).getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
   const zone = dilate(mask.mask, W, H, 1);
   const dist = (i, arr) => Math.abs(d[i] - arr[i]) + Math.abs(d[i + 1] - arr[i + 1]) + Math.abs(d[i + 2] - arr[i + 2]);
-  const bodyZone = dilate(Uint8Array.from({ length: W * H }, (_, i) => (bd[i * 4 + 3] ? 1 : 0)), W, H, 2);
+  const bodyZone = dilate(Uint8Array.from({ length: W * H }, (_, i) => (bd[i * 4 + 3] ? 1 : 0)), W, H, 4);
   const dropped = new Uint8Array(W * H); // 1 = 맨살/머리로 판단해서 뺀 곳
 
   for (let i = 0; i < W * H; i++) {
