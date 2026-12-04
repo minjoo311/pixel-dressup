@@ -312,6 +312,8 @@ export function extractGarment({ result, base, mask, palettes, body, protectRows
     // 기장별로 옷이 있을 수 없는 구역은 무조건 잘라냄 (예: 기본 상의 → 허리 아래 몸통)
     if (cut && cut.some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1)) { d[p + 3] = 0; continue; }
     if (b[p + 3] && dist(p, b) <= tol) { d[p + 3] = 0; continue; }
+    // AI가 칠하지 않고 남겨둔 회색 바탕(입력 때 덮은 색)
+    if (Math.abs(d[p] - 128) + Math.abs(d[p + 1] - 128) + Math.abs(d[p + 2] - 132) <= 14) { d[p + 3] = 0; continue; }
     if (palettes) {
       // 다시 그려진 맨살: 살색이고, 근처 원래 맨살과 거의 같은 색
       if (skinish(d[p], d[p + 1], d[p + 2]) && nearDist(p, x, y, isSkin) < 45) { d[p + 3] = 0; dropped[i] = 1; continue; }
