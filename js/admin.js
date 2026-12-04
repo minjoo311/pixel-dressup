@@ -65,6 +65,10 @@ function buildDom() {
                   <option value="loose">loose (넉넉)</option>
                 </select>
               </div>
+              <div class="field" id="aiLenRow">
+                <label for="aiLen">기장</label>
+                <select id="aiLen"></select>
+              </div>
               <div class="field">
                 <label for="aiCount">한 줄당</label>
                 <select id="aiCount">
@@ -102,6 +106,15 @@ function buildDom() {
             <button class="btn small primary" id="aiGo"><img class="icon" src="assets/ui/icon_star.png" alt="">생성하기</button>
           </div>
           <p class="hint" id="aiStatus"></p>
+          <div class="catalog-box">
+            <strong>👗 추천 옷장 한 번에 만들기</strong>
+            <p class="hint">계절·기장·핏·넥라인·무늬별로 기획된 옷을 자동으로 생성해서 바로 옷장에 넣어요. 중간에 멈춰도 다음에 이어서 만들어요.</p>
+            <p class="hint" id="aiCatalogInfo"></p>
+            <div class="admin-actions">
+              <button class="btn small" id="aiStop" hidden>멈추기</button>
+              <button class="btn small primary" id="aiCatalog">추천 옷장 만들기</button>
+            </div>
+          </div>
         </section>
 
         <section class="card">
@@ -532,7 +545,7 @@ function labeled(text, input) {
   return f;
 }
 
-async function addDrafts(list) {
+async function addDrafts(list, { quiet = false } = {}) {
   let n = 0;
   for (const d of list) {
     if (!d.canvas) continue;
@@ -547,7 +560,13 @@ async function addDrafts(list) {
     } else {
       rec = {
         id: `${d.kind}_c${stamp}`, kind: "item",
-        data: { category: d.kind, name: d.name || "새 아이템", fit: d.fit, ...(d.recolor ? {} : { recolor: false }) },
+        data: {
+          category: d.kind, name: d.name || "새 아이템", fit: d.fit,
+          ...(d.recolor ? {} : { recolor: false }),
+          ...(d.tags ? { tags: d.tags } : {}),
+          ...(d.catalogId ? { catalog: d.catalogId } : {}),
+          ...(d.length ? { length: d.length } : {}),
+        },
       };
     }
     Object.assign(rec, { blob, published: false, createdAt: Date.now() });
@@ -557,6 +576,7 @@ async function addDrafts(list) {
   }
   drafts = drafts.filter((d) => !list.includes(d));
   await game.reloadCustoms();
+  if (quiet) return;
   game.sound.play("equip");
   game.toast(`${n}개 추가했어요! 이 기기에 저장됐어요`);
   renderDrafts();
@@ -770,6 +790,7 @@ async function publish() {
 const AI_PROMPT_KEY = "pixelcloset.v1.aiPrompt";
 let aiBusy = false;
 let aiSpent = 0;
+let aiStop = false;
 
 function aiOpt() {
   const o = game.options().ai || {};
@@ -785,8 +806,12 @@ function aiOpt() {
     context: o.context || {},
     protectRows: o.protectRows || 0,
     dropRows: o.dropRows || {},
+    lengthOptions: o.lengthOptions || {},
+    lengthDefault: o.lengthDefault || {},
   };
 }
+
+const maskKey = (o, cat, len) => (len && o.masks[`${cat}:${len}`] ? `${cat}:${len}` : cat);
 
 function initAI() {
   const o = aiOpt();
@@ -798,7 +823,8 @@ function initAI() {
   $("#aiToken").value = aiToken.get();
   $("#aiToken").onchange = () => { aiToken.set($("#aiToken").value); aiStatusMsg(""); };
   $("#aiBalance").onclick = checkBalance;
-  ["#aiCat", "#aiFit", "#aiLayer"].forEach((s) => ($(s).onchange = syncAIForm));
+  $("#aiCat").onchange = () => { fillLengths(); syncAIForm(); };
+  ["#aiFit", "#aiLen", "#aiLayer"].forEach((s) => ($(s).onchange = syncAIForm));
   $("#aiBase").value = o.basePrompt;
   $("#aiNeg").value = o.negative;
   $("#aiGuide").value = o.guidance;
@@ -812,26 +838,41 @@ function initAI() {
     $("#aiGuide").value = d.guidance;
   };
   $("#aiMaskDl").onclick = () => {
-    const mk = currentMask();
-    maskCanvas(mk).toBlob((b) => {
+    maskCanvas(currentMask()).toBlob((b) => {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(b);
-      a.download = `mask_${$("#aiCat").value}_${$("#aiFit").value}.png`;
+      a.download = `mask_${$("#aiCat").value}_${$("#aiLen").value || "base"}_${$("#aiFit").value}.png`;
       document.body.append(a); a.click(); a.remove();
     });
   };
   $("#aiGo").onclick = generateAll;
+  $("#aiCatalog").onclick = runCatalog;
+  $("#aiStop").onclick = () => { aiStop = true; aiStatusMsg("지금 생성 중인 것까지만 하고 멈출게요…"); };
+  fillLengths();
   syncAIForm();
+  refreshCatalogInfo();
+}
+
+function fillLengths() {
+  const o = aiOpt();
+  const cat = $("#aiCat").value;
+  const opts = o.lengthOptions[cat] || [];
+  $("#aiLenRow").hidden = !opts.length;
+  $("#aiLen").innerHTML = opts.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("");
+  if (opts.length) $("#aiLen").value = o.lengthDefault[cat] || opts[0][0];
 }
 
 function aiBase() {
   return game.referenceCanvas({ withWorn: $("#aiLayer").checked });
 }
 
-function currentMask() {
+function maskFor(cat, len, fit) {
   const o = aiOpt();
-  const cat = $("#aiCat").value;
-  return buildMask(o.masks[cat], o.fitGrow[$("#aiFit").value] || 0, game.referenceCanvas());
+  return buildMask(o.masks[maskKey(o, cat, len)], o.fitGrow[fit] || 0, game.referenceCanvas());
+}
+
+function currentMask() {
+  return maskFor($("#aiCat").value, $("#aiLen").value, $("#aiFit").value);
 }
 
 function syncAIForm() {
@@ -875,6 +916,52 @@ function usageText(u) {
   return "";
 }
 
+// 옷 한 벌 생성 → 초안(draft)으로 돌려줌
+async function generateOne({ token, cat, len, fit, prompt, name, tags, recolor, catalogId, layered = false }) {
+  const o = aiOpt();
+  const base = game.referenceCanvas({ withWorn: layered });
+  const mk = maskFor(cat, len, fit);
+  const mask = maskCanvas(mk);
+  const bodyRef = game.referenceCanvas();
+  const palettes = bodyPalettes(bodyRef);
+  const fitWord = o.fitWords[fit] ? `${o.fitWords[fit]} ` : "";
+  const item = `${fitWord}${prompt}`;
+  const ctx = o.context[maskKey(o, cat, len)] ?? o.context[cat] ?? "";
+  const tpl = o.basePrompt.includes("{item}") ? o.basePrompt : `${o.basePrompt}, wearing {item}{context}`;
+  const description = (tpl.includes("{context}") ? tpl.replace("{context}", ctx) : tpl + ctx).replace("{item}", item);
+  const key = maskKey(o, cat, len);
+  const dropRows = key in o.dropRows ? o.dropRows[key] : (o.dropRows[cat] || null);
+  const { image, usage } = await inpaint({
+    token, description, negative: o.negative, guidance: o.guidance,
+    base, mask, seed: Math.floor(Math.random() * 1e9),
+  });
+  const draft = {
+    key: Math.random().toString(36).slice(2),
+    kind: cat, image: null, name: name || prompt.slice(0, 28),
+    mode: "ai", fit, recolor: recolor !== false, variant: null,
+    tags: tags || null, catalogId: catalogId || null, length: len || null,
+    ai: {
+      result: image, base, mask: mk, palettes, body: bodyRef,
+      protectRows: cat === "accessory" ? 0 : o.protectRows,
+      keepHair: cat === "accessory",
+      dropRows,
+      keepSmall: ["jewelry", "accessory", "bag"].includes(cat),
+      warn: [`AI 생성: "${item}"`],
+    },
+  };
+  await processDraft(draft);
+  window.__pcLastAI = draft.ai; // 점검용
+  (window.__pcAI ||= []).push(draft.ai);
+  return { draft, usage };
+}
+
+const opaqueCount = (c) => {
+  const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+  let n = 0;
+  for (let i = 3; i < d.length; i += 4) if (d[i]) n++;
+  return n;
+};
+
 async function generateAll() {
   if (aiBusy) return;
   aiToken.set($("#aiToken").value);
@@ -883,54 +970,29 @@ async function generateAll() {
   const lines = $("#aiLines").value.split("\n").map((l) => l.trim()).filter(Boolean);
   if (!lines.length) { aiStatusMsg("만들 옷 설명을 적어 주세요"); game.sound.play("error"); return; }
 
-  const o = aiOpt();
   const cat = $("#aiCat").value;
   const fit = $("#aiFit").value;
+  const len = $("#aiLenRow").hidden ? null : $("#aiLen").value;
   const count = +$("#aiCount").value;
-  const base = aiBase();
-  const mk = currentMask();
-  const mask = maskCanvas(mk);
-  const bodyRef = game.referenceCanvas();
-  const palettes = bodyPalettes(bodyRef);
+  const layered = $("#aiLayer").checked;
   const jobs = [];
   for (const line of lines) for (let k = 0; k < count; k++) jobs.push({ line, k });
 
   aiBusy = true;
+  aiStop = false;
   $("#aiGo").disabled = true;
   let done = 0, failed = 0;
   aiStatusMsg(`0/${jobs.length} 생성 중… (한 장에 10~40초쯤 걸려요)`);
   game.sound.play("brushOn");
 
   const run = async (job) => {
-    const fitWord = o.fitWords[fit] ? `${o.fitWords[fit]} ` : "";
-    const item = `${fitWord}${job.line}`;
-    const ctx = o.context[cat] || "";
-    const tpl = o.basePrompt.includes("{item}") ? o.basePrompt : `${o.basePrompt}, wearing {item}{context}`;
-    const description = (tpl.includes("{context}") ? tpl.replace("{context}", ctx) : tpl + ctx).replace("{item}", item);
     try {
-      const { image, usage } = await inpaint({
-        token, description, negative: o.negative, guidance: o.guidance,
-        base, mask, seed: Math.floor(Math.random() * 1e9),
+      const { draft, usage } = await generateOne({
+        token, cat, len, fit, prompt: job.line, layered,
+        name: job.line.slice(0, 28) + (count > 1 ? ` ${job.k + 1}` : ""),
       });
       done++;
-      const draft = {
-        key: Math.random().toString(36).slice(2),
-        kind: cat, image: null,
-        name: job.line.slice(0, 28) + (count > 1 ? ` ${job.k + 1}` : ""),
-        mode: "ai", fit, recolor: true, variant: null,
-        ai: {
-          result: image, base, mask: mk, palettes, body: bodyRef,
-          protectRows: cat === "accessory" ? 0 : o.protectRows,
-          keepHair: cat === "accessory",
-          dropRows: (o.dropRows || {})[cat] || null,
-          keepSmall: ["jewelry", "accessory", "bag"].includes(cat),
-          warn: [`AI 생성: "${item}"`],
-        },
-      };
-      await processDraft(draft);
       drafts.push(draft);
-      window.__pcLastAI = draft.ai; // 점검용
-      (window.__pcAI ||= []).push(draft.ai);
       renderDrafts();
       aiStatusMsg(`${done + failed}/${jobs.length} 완료${failed ? ` (실패 ${failed})` : ""}${usageText(usage)}`);
       game.sound.play("equip");
@@ -944,10 +1006,10 @@ async function generateAll() {
 
   try {
     const queue = jobs.slice();
-    const worker = async () => { while (queue.length) await run(queue.shift()); };
+    const worker = async () => { while (queue.length && !aiStop) await run(queue.shift()); };
     await Promise.all([worker(), worker()]);
     if (done) {
-      aiStatusMsg(`끝! ${done}장 생성${failed ? `, ${failed}장 실패` : ""}. 아래에서 확인하고 "추가"를 눌러 주세요${usageText(null)}`);
+      aiStatusMsg(`끝! ${done}장 생성${failed ? `, ${failed}장 실패` : ""}. 아래에서 확인하고 "추가"를 눌러 주세요`);
       game.sound.play("fanfare");
       $("#adDraftCard").scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -956,5 +1018,89 @@ async function generateAll() {
   } finally {
     aiBusy = false;
     $("#aiGo").disabled = false;
+  }
+}
+
+// ================================================================ 추천 옷장 (카탈로그 일괄 생성)
+let CATALOG = null;
+async function loadCatalog() {
+  if (CATALOG) return CATALOG;
+  try {
+    CATALOG = await fetch("data/catalog.json", { cache: "no-cache" }).then((r) => r.json());
+  } catch (e) {
+    CATALOG = { items: [] };
+  }
+  return CATALOG;
+}
+
+const madeCatalogIds = () => new Set(game.items().map((i) => i.catalog).filter(Boolean));
+
+async function refreshCatalogInfo() {
+  const cat = await loadCatalog();
+  const made = madeCatalogIds();
+  const left = cat.items.filter((x) => !made.has(x.id)).length;
+  const el2 = $("#aiCatalogInfo");
+  if (el2) el2.textContent = `추천 옷장 ${cat.items.length}벌 중 ${cat.items.length - left}벌 완성 · 남은 ${left}벌`;
+}
+
+async function runCatalog() {
+  if (aiBusy) return;
+  aiToken.set($("#aiToken").value);
+  const token = aiToken.get();
+  if (!token) { aiStatusMsg("PixelLab API 토큰을 먼저 넣어 주세요"); game.sound.play("error"); return; }
+  const cat = await loadCatalog();
+  const made = madeCatalogIds();
+  const only = window.__pcCatalogOnly; // 점검용: 특정 id만
+  const todo = cat.items.filter((x) => !made.has(x.id) && (!only || only.includes(x.id)));
+  if (!todo.length) { aiStatusMsg("추천 옷장을 이미 다 만들었어요!"); return; }
+
+  aiBusy = true;
+  aiStop = false;
+  $("#aiCatalog").disabled = true;
+  $("#aiGo").disabled = true;
+  $("#aiStop").hidden = false;
+  let done = 0, failed = 0, retried = 0;
+  const log = (window.__pcCatalogLog = []);
+  aiStatusMsg(`추천 옷장 ${todo.length}벌 생성 시작… (2벌씩 동시에)`);
+  game.sound.play("brushOn");
+
+  const run = async (x) => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const { draft } = await generateOne({
+          token, cat: x.cat, len: x.len, fit: x.fit || "regular", prompt: x.prompt,
+          name: x.name, tags: x.tags, recolor: x.recolor, catalogId: x.id,
+        });
+        const px = opaqueCount(draft.canvas);
+        if (px < (x.minPixels || 150) && attempt === 0) { retried++; log.push([x.id, "retry", px]); continue; }
+        await addDrafts([draft], { quiet: true });
+        done++;
+        log.push([x.id, "ok", px]);
+        break;
+      } catch (e) {
+        log.push([x.id, "error", e.message]);
+        if (e.status === 401 || e.status === 402) throw e;
+        if (attempt === 1) failed++;
+      }
+    }
+    aiStatusMsg(`추천 옷장 ${done + failed}/${todo.length} · 완료 ${done}${failed ? ` · 실패 ${failed}` : ""}${retried ? ` · 다시 그림 ${retried}` : ""}`);
+  };
+
+  try {
+    const queue = todo.slice();
+    const worker = async () => { while (queue.length && !aiStop) await run(queue.shift()); };
+    await Promise.all([worker(), worker()]);
+    aiStatusMsg(`${aiStop ? "멈췄어요" : "끝!"} ${done}벌을 옷장에 넣었어요${failed ? ` (실패 ${failed})` : ""}. 다른 기기에서도 보려면 "온라인에 저장"을 눌러 주세요`);
+    game.sound.play("fanfare");
+  } catch (e) {
+    aiStatusMsg(`중단: ${e.message}`);
+    game.sound.play("error");
+  } finally {
+    aiBusy = false;
+    $("#aiCatalog").disabled = false;
+    $("#aiGo").disabled = false;
+    $("#aiStop").hidden = true;
+    refreshCatalogInfo();
+    renderList();
   }
 }

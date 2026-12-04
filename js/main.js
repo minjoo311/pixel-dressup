@@ -44,6 +44,7 @@ const state = {
 const ui = {
   view: "closet",
   tab: "top",
+  season: "",
   blinkUntil: 0,
   nextBlink: 0,
   bounceAt: -9999,
@@ -1132,8 +1133,20 @@ function renderContent() {
     return;
   }
 
-  const list = ITEMS.filter((i) => i.category === ui.tab);
+  const SEASONS = [["", "전체"], ["spring", "봄"], ["summer", "여름"], ["fall", "가을"], ["winter", "겨울"]];
+  const seasonOk = (i) => !ui.season || !(i.tags || []).some((t) => SEASONS.some(([k]) => k === t)) || (i.tags || []).includes(ui.season);
+  const all = ITEMS.filter((i) => i.category === ui.tab);
+  const list = all.filter(seasonOk);
   const cat = CAT_BY_KEY[ui.tab];
+  if (all.some((i) => i.tags && i.tags.length)) {
+    const chips = el("div", "season-chips");
+    for (const [k, n] of SEASONS) {
+      const b = el("button", ui.season === k ? "on" : "", n);
+      b.onclick = () => { ui.season = k; sound.play("tab"); renderPanel(); };
+      chips.append(b);
+    }
+    box.append(chips);
+  }
   box.append(section(cat.multi ? "여러 개 겹쳐 입을 수 있어요" : "하나만 착용돼요"));
   const g = el("div", "grid");
   for (const it of list) {

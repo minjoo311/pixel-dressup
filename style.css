@@ -642,3 +642,8 @@ body.recording .btn.rec .icon { filter: invert(1); }
 
 .small-note { font-size: 10px; margin: 10px 0 2px; }
 #colorBody .color-pick { margin-bottom: 4px; }
+
+.catalog-box { margin-top: 12px; border-top: 2px dashed #e2c8c8; padding-top: 10px; }
+.season-chips { display: flex; gap: 6px; margin: 0 0 8px; flex-wrap: wrap; }
+.season-chips button { border: 2px solid var(--ink); background: var(--paper); padding: 3px 8px 2px; font-size: 11px; }
+.season-chips button.on { background: var(--mint); }

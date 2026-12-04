@@ -1,0 +1,1388 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "t01",
+   "cat": "top",
+   "fit": "regular",
+   "name": "라운드넥 반팔티",
+   "prompt": "plain white round neck short sleeve t-shirt",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t02",
+   "cat": "top",
+   "fit": "regular",
+   "name": "브이넥 반팔티",
+   "prompt": "plain white v-neck short sleeve t-shirt",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t03",
+   "cat": "top",
+   "fit": "fitted",
+   "name": "스퀘어넥 크롭탑",
+   "prompt": "black square neck short sleeve fitted crop top",
+   "tags": [
+    "summer"
+   ],
+   "len": "crop"
+  },
+  {
+   "id": "t04",
+   "cat": "top",
+   "fit": "fitted",
+   "name": "민소매 나시",
+   "prompt": "plain white ribbed sleeveless tank top",
+   "tags": [
+    "summer"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t05",
+   "cat": "top",
+   "fit": "fitted",
+   "name": "홀터넥 크롭탑",
+   "prompt": "black halter neck sleeveless crop top",
+   "tags": [
+    "summer"
+   ],
+   "len": "crop"
+  },
+  {
+   "id": "t06",
+   "cat": "top",
+   "fit": "regular",
+   "name": "오프숄더 퍼프 블라우스",
+   "prompt": "white off-the-shoulder blouse with puff short sleeves",
+   "tags": [
+    "summer"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t07",
+   "cat": "top",
+   "fit": "fitted",
+   "name": "스윗하트넥 퍼프탑",
+   "prompt": "ivory sweetheart neckline top with short puff sleeves",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t08",
+   "cat": "top",
+   "fit": "fitted",
+   "name": "레이스 캐미솔",
+   "prompt": "ivory lace trimmed satin camisole top with thin straps",
+   "tags": [
+    "summer"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t09",
+   "cat": "top",
+   "fit": "regular",
+   "name": "카라 셔츠 블라우스",
+   "prompt": "white button-up collared long sleeve blouse",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t10",
+   "cat": "top",
+   "fit": "regular",
+   "name": "폴로 카라 반팔티",
+   "prompt": "white collared polo shirt with short sleeves",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t11",
+   "cat": "top",
+   "fit": "fitted",
+   "name": "리브 라운드 긴팔티",
+   "prompt": "white ribbed round neck long sleeve t-shirt",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t12",
+   "cat": "top",
+   "fit": "regular",
+   "name": "보트넥 긴팔 니트",
+   "prompt": "ivory boat neck long sleeve knit sweater",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t13",
+   "cat": "top",
+   "fit": "fitted",
+   "name": "터틀넥 긴팔 니트",
+   "prompt": "light gray turtleneck long sleeve knit sweater",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t14",
+   "cat": "top",
+   "fit": "loose",
+   "name": "케이블 니트 스웨터",
+   "prompt": "cream oversized cable knit crew neck sweater",
+   "tags": [
+    "winter"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t15",
+   "cat": "top",
+   "fit": "loose",
+   "name": "맨투맨 스웻셔츠",
+   "prompt": "heather gray crew neck sweatshirt",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t16",
+   "cat": "top",
+   "fit": "loose",
+   "name": "오버핏 후드티",
+   "prompt": "light gray oversized pullover hoodie with front pocket",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "len": "long"
+  },
+  {
+   "id": "t17",
+   "cat": "top",
+   "fit": "loose",
+   "name": "롱 셔츠 튜닉",
+   "prompt": "white oversized long button-up shirt tunic",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "len": "long"
+  },
+  {
+   "id": "t18",
+   "cat": "top",
+   "fit": "fitted",
+   "name": "브이넥 가디건",
+   "prompt": "white v-neck button cardigan worn as a top",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "t19",
+   "cat": "top",
+   "fit": "regular",
+   "name": "크롭 맨투맨",
+   "prompt": "white cropped crew neck sweatshirt",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "crop"
+  },
+  {
+   "id": "t20",
+   "cat": "top",
+   "fit": "regular",
+   "name": "스트라이프 마린 티",
+   "prompt": "navy and white horizontal striped long sleeve boat neck shirt",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "regular",
+   "recolor": false
+  },
+  {
+   "id": "t21",
+   "cat": "top",
+   "fit": "loose",
+   "name": "체크 플란넬 셔츠",
+   "prompt": "red and black plaid flannel long sleeve shirt",
+   "tags": [
+    "fall"
+   ],
+   "len": "regular",
+   "recolor": false
+  },
+  {
+   "id": "t22",
+   "cat": "top",
+   "fit": "regular",
+   "name": "꽃무늬 블라우스",
+   "prompt": "cream blouse with small pink and red floral print, short puff sleeves",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "len": "regular",
+   "recolor": false
+  },
+  {
+   "id": "t23",
+   "cat": "top",
+   "fit": "fitted",
+   "name": "꽃무늬 크롭탑",
+   "prompt": "white square neck crop top with tiny blue floral print",
+   "tags": [
+    "summer"
+   ],
+   "len": "crop",
+   "recolor": false
+  },
+  {
+   "id": "t24",
+   "cat": "top",
+   "fit": "regular",
+   "name": "리본 블라우스",
+   "prompt": "white long sleeve blouse with a big ribbon bow at the neck",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "regular"
+  },
+  {
+   "id": "b01",
+   "cat": "bottom",
+   "fit": "loose",
+   "name": "와이드 데님 팬츠",
+   "prompt": "light blue wide leg denim jeans",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "len": "pants"
+  },
+  {
+   "id": "b02",
+   "cat": "bottom",
+   "fit": "fitted",
+   "name": "스키니 진",
+   "prompt": "dark blue skinny jeans",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "len": "pants"
+  },
+  {
+   "id": "b03",
+   "cat": "bottom",
+   "fit": "regular",
+   "name": "부츠컷 진",
+   "prompt": "medium blue bootcut flared jeans",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "pants"
+  },
+  {
+   "id": "b04",
+   "cat": "bottom",
+   "fit": "regular",
+   "name": "슬랙스",
+   "prompt": "beige straight leg tailored trousers",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "pants"
+  },
+  {
+   "id": "b05",
+   "cat": "bottom",
+   "fit": "loose",
+   "name": "린넨 와이드 팬츠",
+   "prompt": "white loose linen wide leg pants",
+   "tags": [
+    "summer"
+   ],
+   "len": "pants"
+  },
+  {
+   "id": "b06",
+   "cat": "bottom",
+   "fit": "loose",
+   "name": "카고 팬츠",
+   "prompt": "khaki loose cargo pants with side pockets",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "pants"
+  },
+  {
+   "id": "b07",
+   "cat": "bottom",
+   "fit": "regular",
+   "name": "조거 팬츠",
+   "prompt": "heather gray jogger sweatpants",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "len": "pants"
+  },
+  {
+   "id": "b08",
+   "cat": "bottom",
+   "fit": "fitted",
+   "name": "레깅스",
+   "prompt": "black leggings",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "len": "pants"
+  },
+  {
+   "id": "b09",
+   "cat": "bottom",
+   "fit": "regular",
+   "name": "데님 반바지",
+   "prompt": "light blue denim shorts",
+   "tags": [
+    "summer"
+   ],
+   "len": "shorts"
+  },
+  {
+   "id": "b10",
+   "cat": "bottom",
+   "fit": "loose",
+   "name": "버뮤다 반바지",
+   "prompt": "beige bermuda shorts",
+   "tags": [
+    "summer"
+   ],
+   "len": "shorts"
+  },
+  {
+   "id": "b11",
+   "cat": "bottom",
+   "fit": "loose",
+   "name": "테니스 플리츠 스커트",
+   "prompt": "white pleated tennis mini skirt",
+   "tags": [
+    "summer"
+   ],
+   "len": "mini"
+  },
+  {
+   "id": "b12",
+   "cat": "bottom",
+   "fit": "regular",
+   "name": "A라인 미니스커트",
+   "prompt": "black A-line mini skirt",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "mini"
+  },
+  {
+   "id": "b13",
+   "cat": "bottom",
+   "fit": "fitted",
+   "name": "가죽 미니스커트",
+   "prompt": "black leather mini skirt",
+   "tags": [
+    "fall"
+   ],
+   "len": "mini"
+  },
+  {
+   "id": "b14",
+   "cat": "bottom",
+   "fit": "regular",
+   "name": "체크 플리츠 미니스커트",
+   "prompt": "red tartan plaid pleated mini skirt",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "len": "mini",
+   "recolor": false
+  },
+  {
+   "id": "b15",
+   "cat": "bottom",
+   "fit": "regular",
+   "name": "플리츠 미디스커트",
+   "prompt": "beige pleated midi skirt",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "midi"
+  },
+  {
+   "id": "b16",
+   "cat": "bottom",
+   "fit": "fitted",
+   "name": "펜슬 미디스커트",
+   "prompt": "black fitted pencil midi skirt",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "midi"
+  },
+  {
+   "id": "b17",
+   "cat": "bottom",
+   "fit": "loose",
+   "name": "꽃무늬 플레어 미디스커트",
+   "prompt": "white flared midi skirt with small pink floral print",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "len": "midi",
+   "recolor": false
+  },
+  {
+   "id": "b18",
+   "cat": "bottom",
+   "fit": "loose",
+   "name": "티어드 롱스커트",
+   "prompt": "white tiered maxi skirt",
+   "tags": [
+    "summer"
+   ],
+   "len": "maxi"
+  },
+  {
+   "id": "b19",
+   "cat": "bottom",
+   "fit": "regular",
+   "name": "데님 롱스커트",
+   "prompt": "blue denim long maxi skirt",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "maxi"
+  },
+  {
+   "id": "b20",
+   "cat": "bottom",
+   "fit": "regular",
+   "name": "니트 롱스커트",
+   "prompt": "light gray knit long skirt",
+   "tags": [
+    "winter"
+   ],
+   "len": "maxi"
+  },
+  {
+   "id": "o01",
+   "cat": "onepiece",
+   "fit": "regular",
+   "name": "스퀘어넥 린넨 미니원피스",
+   "prompt": "white linen square neck sleeveless mini dress",
+   "tags": [
+    "summer"
+   ],
+   "len": "mini"
+  },
+  {
+   "id": "o02",
+   "cat": "onepiece",
+   "fit": "fitted",
+   "name": "브이넥 리틀블랙드레스",
+   "prompt": "black v-neck fitted little black mini dress",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "len": "mini"
+  },
+  {
+   "id": "o03",
+   "cat": "onepiece",
+   "fit": "regular",
+   "name": "테니스 원피스",
+   "prompt": "white sleeveless tennis mini dress with pleated skirt",
+   "tags": [
+    "summer"
+   ],
+   "len": "mini"
+  },
+  {
+   "id": "o04",
+   "cat": "onepiece",
+   "fit": "regular",
+   "name": "깅엄 체크 원피스",
+   "prompt": "red and white gingham check short sleeve mini dress",
+   "tags": [
+    "summer"
+   ],
+   "len": "mini",
+   "recolor": false
+  },
+  {
+   "id": "o05",
+   "cat": "onepiece",
+   "fit": "fitted",
+   "name": "슬립 원피스",
+   "prompt": "black satin slip midi dress with thin straps",
+   "tags": [
+    "summer",
+    "spring"
+   ],
+   "len": "midi"
+  },
+  {
+   "id": "o06",
+   "cat": "onepiece",
+   "fit": "regular",
+   "name": "셔츠 원피스",
+   "prompt": "light blue collared button-up shirt midi dress with short sleeves",
+   "tags": [
+    "spring"
+   ],
+   "len": "midi"
+  },
+  {
+   "id": "o07",
+   "cat": "onepiece",
+   "fit": "regular",
+   "name": "오프숄더 미디원피스",
+   "prompt": "white off-the-shoulder midi dress",
+   "tags": [
+    "summer"
+   ],
+   "len": "midi"
+  },
+  {
+   "id": "o08",
+   "cat": "onepiece",
+   "fit": "fitted",
+   "name": "터틀넥 니트 원피스",
+   "prompt": "gray turtleneck long sleeve knit midi dress",
+   "tags": [
+    "winter"
+   ],
+   "len": "midi"
+  },
+  {
+   "id": "o09",
+   "cat": "onepiece",
+   "fit": "regular",
+   "name": "벨벳 원피스",
+   "prompt": "burgundy velvet long sleeve midi dress",
+   "tags": [
+    "winter"
+   ],
+   "len": "midi"
+  },
+  {
+   "id": "o10",
+   "cat": "onepiece",
+   "fit": "regular",
+   "name": "데님 점퍼스커트",
+   "prompt": "denim pinafore midi jumper dress with straps",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "midi"
+  },
+  {
+   "id": "o11",
+   "cat": "onepiece",
+   "fit": "regular",
+   "name": "꽃무늬 퍼프 미디원피스",
+   "prompt": "white midi dress with pink floral print and puff short sleeves",
+   "tags": [
+    "spring"
+   ],
+   "len": "midi",
+   "recolor": false
+  },
+  {
+   "id": "o12",
+   "cat": "onepiece",
+   "fit": "loose",
+   "name": "홀터넥 맥시드레스",
+   "prompt": "white halter neck flowing maxi dress",
+   "tags": [
+    "summer"
+   ],
+   "len": "maxi"
+  },
+  {
+   "id": "o13",
+   "cat": "onepiece",
+   "fit": "loose",
+   "name": "노랑 꽃무늬 선드레스",
+   "prompt": "yellow sundress with white floral print, maxi length, thin straps",
+   "tags": [
+    "summer"
+   ],
+   "len": "maxi",
+   "recolor": false
+  },
+  {
+   "id": "o14",
+   "cat": "onepiece",
+   "fit": "loose",
+   "name": "잔꽃무늬 티어드 원피스",
+   "prompt": "cream tiered maxi dress with tiny red floral print and short sleeves",
+   "tags": [
+    "spring"
+   ],
+   "len": "maxi",
+   "recolor": false
+  },
+  {
+   "id": "j01",
+   "cat": "outer",
+   "fit": "loose",
+   "name": "트렌치코트",
+   "prompt": "beige trench coat with belt",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "knee"
+  },
+  {
+   "id": "j02",
+   "cat": "outer",
+   "fit": "loose",
+   "name": "롱 울코트",
+   "prompt": "camel long wool coat",
+   "tags": [
+    "winter"
+   ],
+   "len": "long"
+  },
+  {
+   "id": "j03",
+   "cat": "outer",
+   "fit": "loose",
+   "name": "더플코트",
+   "prompt": "navy duffle coat with toggles and hood",
+   "tags": [
+    "winter"
+   ],
+   "len": "knee"
+  },
+  {
+   "id": "j04",
+   "cat": "outer",
+   "fit": "loose",
+   "name": "롱패딩",
+   "prompt": "black long puffer coat",
+   "tags": [
+    "winter"
+   ],
+   "len": "long"
+  },
+  {
+   "id": "j05",
+   "cat": "outer",
+   "fit": "loose",
+   "name": "숏패딩",
+   "prompt": "white short puffer jacket",
+   "tags": [
+    "winter"
+   ],
+   "len": "hip"
+  },
+  {
+   "id": "j06",
+   "cat": "outer",
+   "fit": "fitted",
+   "name": "라이더 가죽자켓",
+   "prompt": "black leather biker jacket",
+   "tags": [
+    "fall",
+    "spring"
+   ],
+   "len": "crop"
+  },
+  {
+   "id": "j07",
+   "cat": "outer",
+   "fit": "regular",
+   "name": "데님 자켓",
+   "prompt": "light blue denim jacket",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "hip"
+  },
+  {
+   "id": "j08",
+   "cat": "outer",
+   "fit": "fitted",
+   "name": "트위드 크롭자켓",
+   "prompt": "pink tweed cropped jacket with gold buttons",
+   "tags": [
+    "spring"
+   ],
+   "len": "crop",
+   "recolor": false
+  },
+  {
+   "id": "j09",
+   "cat": "outer",
+   "fit": "loose",
+   "name": "오버핏 블레이저",
+   "prompt": "gray oversized blazer",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "hip"
+  },
+  {
+   "id": "j10",
+   "cat": "outer",
+   "fit": "regular",
+   "name": "니트 가디건",
+   "prompt": "cream knit button cardigan",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "hip"
+  },
+  {
+   "id": "j11",
+   "cat": "outer",
+   "fit": "regular",
+   "name": "크롭 가디건",
+   "prompt": "white cropped knit cardigan",
+   "tags": [
+    "spring"
+   ],
+   "len": "crop"
+  },
+  {
+   "id": "j12",
+   "cat": "outer",
+   "fit": "loose",
+   "name": "롱 가디건",
+   "prompt": "oatmeal long knit cardigan",
+   "tags": [
+    "fall"
+   ],
+   "len": "knee"
+  },
+  {
+   "id": "j13",
+   "cat": "outer",
+   "fit": "loose",
+   "name": "뽀글이 플리스 자켓",
+   "prompt": "ivory fluffy sherpa fleece jacket",
+   "tags": [
+    "winter"
+   ],
+   "len": "hip"
+  },
+  {
+   "id": "j14",
+   "cat": "outer",
+   "fit": "regular",
+   "name": "후드 집업",
+   "prompt": "gray zip-up hoodie",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "hip"
+  },
+  {
+   "id": "j15",
+   "cat": "outer",
+   "fit": "loose",
+   "name": "바람막이",
+   "prompt": "navy nylon windbreaker jacket",
+   "tags": [
+    "spring"
+   ],
+   "len": "hip"
+  },
+  {
+   "id": "s01",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "흰 스니커즈",
+   "prompt": "white low top sneakers",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s02",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "청키 어글리 스니커즈",
+   "prompt": "chunky white and gray dad sneakers",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s03",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "하이탑 캔버스",
+   "prompt": "black high top canvas sneakers",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "ankle"
+  },
+  {
+   "id": "s04",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "뾰족구두 스틸레토",
+   "prompt": "black pointed toe stiletto high heel pumps",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s05",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "둥근코 펌프스",
+   "prompt": "nude beige round toe pumps with block heels",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s06",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "메리제인",
+   "prompt": "black patent mary jane shoes with strap",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s07",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "플랫폼 메리제인",
+   "prompt": "black chunky platform mary jane shoes",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s08",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "발레 플랫",
+   "prompt": "pink ballet flats with ribbon bow",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s09",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "로퍼",
+   "prompt": "brown leather penny loafers",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s10",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "슬링백 키튼힐",
+   "prompt": "beige slingback kitten heels with pointed toe",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s11",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "스트랩 샌들 힐",
+   "prompt": "white strappy heeled sandals",
+   "tags": [
+    "summer"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s12",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "플랫 샌들",
+   "prompt": "brown flat leather sandals",
+   "tags": [
+    "summer"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s13",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "쪼리",
+   "prompt": "pink flip flops",
+   "tags": [
+    "summer"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s14",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "웨지힐",
+   "prompt": "tan espadrille wedge sandals",
+   "tags": [
+    "summer"
+   ],
+   "len": "low"
+  },
+  {
+   "id": "s15",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "첼시 부츠",
+   "prompt": "black leather chelsea ankle boots",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "len": "ankle"
+  },
+  {
+   "id": "s16",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "워커",
+   "prompt": "black lace-up combat boots",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "len": "ankle"
+  },
+  {
+   "id": "s17",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "앵클 힐부츠",
+   "prompt": "brown suede heeled ankle boots",
+   "tags": [
+    "fall"
+   ],
+   "len": "ankle"
+  },
+  {
+   "id": "s18",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "어그부츠",
+   "prompt": "tan sheepskin fluffy winter boots",
+   "tags": [
+    "winter"
+   ],
+   "len": "ankle"
+  },
+  {
+   "id": "s19",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "롱부츠",
+   "prompt": "black leather knee high riding boots",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "len": "knee"
+  },
+  {
+   "id": "s20",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "니하이 스웨이드 부츠",
+   "prompt": "beige suede knee high heeled boots",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "len": "knee"
+  },
+  {
+   "id": "s21",
+   "cat": "shoes",
+   "fit": "regular",
+   "name": "레인부츠",
+   "prompt": "yellow rubber rain boots",
+   "tags": [
+    "spring"
+   ],
+   "len": "knee"
+  },
+  {
+   "id": "k01",
+   "cat": "socks",
+   "fit": "regular",
+   "name": "흰 크루삭스",
+   "prompt": "white crew socks",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "len": "crew"
+  },
+  {
+   "id": "k02",
+   "cat": "socks",
+   "fit": "regular",
+   "name": "프릴 발목양말",
+   "prompt": "white lace frill ankle socks",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "len": "crew"
+  },
+  {
+   "id": "k03",
+   "cat": "socks",
+   "fit": "regular",
+   "name": "검정 니삭스",
+   "prompt": "black knee high socks",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "len": "knee"
+  },
+  {
+   "id": "k04",
+   "cat": "socks",
+   "fit": "regular",
+   "name": "줄무늬 니삭스",
+   "prompt": "white knee socks with navy stripes at the top",
+   "tags": [
+    "spring",
+    "fall"
+   ],
+   "len": "knee",
+   "recolor": false
+  },
+  {
+   "id": "k05",
+   "cat": "socks",
+   "fit": "regular",
+   "name": "루즈 니트 삭스",
+   "prompt": "cream slouchy knit leg warmer socks",
+   "tags": [
+    "winter"
+   ],
+   "len": "knee"
+  },
+  {
+   "id": "g01",
+   "cat": "bag",
+   "fit": "regular",
+   "name": "미니 숄더백",
+   "prompt": "small black leather shoulder bag held at her side",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "minPixels": 60
+  },
+  {
+   "id": "g02",
+   "cat": "bag",
+   "fit": "regular",
+   "name": "토트백",
+   "prompt": "brown leather tote bag held in her hand",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "minPixels": 60
+  },
+  {
+   "id": "g03",
+   "cat": "bag",
+   "fit": "regular",
+   "name": "에코백",
+   "prompt": "white canvas tote bag hanging at her side",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "minPixels": 60
+  },
+  {
+   "id": "g04",
+   "cat": "bag",
+   "fit": "regular",
+   "name": "라탄 바구니백",
+   "prompt": "woven rattan basket bag held in her hand",
+   "tags": [
+    "summer"
+   ],
+   "minPixels": 60
+  },
+  {
+   "id": "g05",
+   "cat": "bag",
+   "fit": "regular",
+   "name": "퀼팅 체인백",
+   "prompt": "pink quilted chain shoulder bag at her side",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "minPixels": 60
+  },
+  {
+   "id": "w01",
+   "cat": "jewelry",
+   "fit": "regular",
+   "name": "진주 목걸이",
+   "prompt": "pearl necklace",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "recolor": false,
+   "minPixels": 15
+  },
+  {
+   "id": "w02",
+   "cat": "jewelry",
+   "fit": "regular",
+   "name": "골드 체인 목걸이",
+   "prompt": "thin gold chain necklace with a small heart pendant",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "recolor": false,
+   "minPixels": 15
+  },
+  {
+   "id": "w03",
+   "cat": "jewelry",
+   "fit": "regular",
+   "name": "벨벳 초커",
+   "prompt": "black velvet choker necklace",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "minPixels": 15
+  },
+  {
+   "id": "a01",
+   "cat": "accessory",
+   "fit": "regular",
+   "name": "베레모",
+   "prompt": "red wool beret hat",
+   "tags": [
+    "fall",
+    "winter"
+   ],
+   "minPixels": 60
+  },
+  {
+   "id": "a02",
+   "cat": "accessory",
+   "fit": "regular",
+   "name": "볼캡",
+   "prompt": "white baseball cap",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "minPixels": 60
+  },
+  {
+   "id": "a03",
+   "cat": "accessory",
+   "fit": "regular",
+   "name": "밀짚모자",
+   "prompt": "wide brim straw sun hat",
+   "tags": [
+    "summer"
+   ],
+   "minPixels": 60
+  },
+  {
+   "id": "a04",
+   "cat": "accessory",
+   "fit": "regular",
+   "name": "니트 비니",
+   "prompt": "gray knit beanie hat",
+   "tags": [
+    "winter"
+   ],
+   "minPixels": 60
+  },
+  {
+   "id": "a05",
+   "cat": "accessory",
+   "fit": "regular",
+   "name": "버킷햇",
+   "prompt": "beige bucket hat",
+   "tags": [
+    "spring",
+    "summer"
+   ],
+   "minPixels": 60
+  },
+  {
+   "id": "a06",
+   "cat": "accessory",
+   "fit": "regular",
+   "name": "리본 헤어핀",
+   "prompt": "big pink satin ribbon bow in her hair",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "minPixels": 20
+  },
+  {
+   "id": "l01",
+   "cat": "belt",
+   "fit": "regular",
+   "name": "가죽 벨트",
+   "prompt": "thin brown leather belt with gold buckle",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "minPixels": 30
+  },
+  {
+   "id": "l02",
+   "cat": "belt",
+   "fit": "regular",
+   "name": "체인 벨트",
+   "prompt": "gold chain belt",
+   "tags": [
+    "spring",
+    "summer",
+    "fall",
+    "winter"
+   ],
+   "recolor": false,
+   "minPixels": 20
+  }
+ ]
+}

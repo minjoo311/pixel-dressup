@@ -75,10 +75,7 @@
     "accessory"
   ],
   "hairFrontZ": 95,
-  "outlineColors": [
-    "#2b1d1a",
-    "#4a302a"
-  ],
+  "outlineColors": ["#2b1d1a", "#4a302a"],
   "body": {
     "w": 128,
     "h": 192,
@@ -345,6 +342,316 @@
         {
           "rect": [36, 0, 94, 42]
         }
+      ],
+      "top:crop": [
+        {
+          "rows": [60, 90],
+          "cols": [44, 85],
+          "body": true,
+          "grow": 3,
+          "clip": [59, 91]
+        },
+        {
+          "rows": [60, 116],
+          "cols": [0, 47],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 117]
+        },
+        {
+          "rows": [60, 116],
+          "cols": [82, 127],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 117]
+        }
+      ],
+      "top:regular": [
+        {
+          "rows": [60, 101],
+          "cols": [44, 85],
+          "body": true,
+          "grow": 3,
+          "clip": [59, 100]
+        },
+        {
+          "rows": [60, 116],
+          "cols": [0, 47],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 117]
+        },
+        {
+          "rows": [60, 116],
+          "cols": [82, 127],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 117]
+        }
+      ],
+      "top:long": [
+        {
+          "rows": [60, 118],
+          "cols": [44, 85],
+          "body": true,
+          "grow": 3,
+          "clip": [59, 122]
+        },
+        {
+          "flare": [96, 124, 20, 22]
+        },
+        {
+          "rows": [60, 116],
+          "cols": [0, 47],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 117]
+        },
+        {
+          "rows": [60, 116],
+          "cols": [82, 127],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 117]
+        }
+      ],
+      "bottom:shorts": [
+        {
+          "rows": [96, 128],
+          "cols": [46, 83],
+          "body": true,
+          "grow": 2,
+          "clip": [95, 130],
+          "clipCols": [46, 84]
+        },
+        {
+          "flare": [98, 128, 18, 19]
+        }
+      ],
+      "bottom:mini": [
+        {
+          "rows": [96, 104],
+          "cols": [46, 83],
+          "body": true,
+          "grow": 2,
+          "clip": [95, 106],
+          "clipCols": [46, 84]
+        },
+        {
+          "flare": [96, 130, 18, 24]
+        }
+      ],
+      "bottom:midi": [
+        {
+          "rows": [96, 104],
+          "cols": [46, 83],
+          "body": true,
+          "grow": 2,
+          "clip": [95, 106],
+          "clipCols": [46, 84]
+        },
+        {
+          "flare": [96, 162, 18, 27]
+        }
+      ],
+      "bottom:maxi": [
+        {
+          "rows": [96, 104],
+          "cols": [46, 83],
+          "body": true,
+          "grow": 2,
+          "clip": [95, 106],
+          "clipCols": [46, 84]
+        },
+        {
+          "flare": [96, 188, 18, 30]
+        }
+      ],
+      "bottom:pants": [
+        {
+          "rows": [96, 182],
+          "cols": [46, 83],
+          "body": true,
+          "grow": 2,
+          "clip": [95, 183],
+          "clipCols": [46, 84]
+        },
+        {
+          "flare": [98, 182, 18, 12]
+        }
+      ],
+      "onepiece:mini": [
+        {
+          "rows": [62, 104],
+          "cols": [46, 83],
+          "body": true,
+          "grow": 2,
+          "clip": [61, 104],
+          "clipCols": [44, 85]
+        },
+        {
+          "rows": [60, 84],
+          "cols": [0, 47],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 86]
+        },
+        {
+          "rows": [60, 84],
+          "cols": [82, 127],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 86]
+        },
+        {
+          "flare": [98, 128, 19, 23]
+        }
+      ],
+      "onepiece:midi": [
+        {
+          "rows": [62, 104],
+          "cols": [46, 83],
+          "body": true,
+          "grow": 2,
+          "clip": [61, 104],
+          "clipCols": [44, 85]
+        },
+        {
+          "rows": [60, 84],
+          "cols": [0, 47],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 86]
+        },
+        {
+          "rows": [60, 84],
+          "cols": [82, 127],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 86]
+        },
+        {
+          "flare": [98, 160, 19, 27]
+        }
+      ],
+      "onepiece:maxi": [
+        {
+          "rows": [62, 104],
+          "cols": [46, 83],
+          "body": true,
+          "grow": 2,
+          "clip": [61, 104],
+          "clipCols": [44, 85]
+        },
+        {
+          "rows": [60, 84],
+          "cols": [0, 47],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 86]
+        },
+        {
+          "rows": [60, 84],
+          "cols": [82, 127],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 86]
+        },
+        {
+          "flare": [98, 188, 19, 30]
+        }
+      ],
+      "outer:crop": [
+        {
+          "rows": [58, 100],
+          "body": true,
+          "grow": 5,
+          "clip": [57, 102]
+        },
+        {
+          "rows": [60, 116],
+          "cols": [0, 47],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 117]
+        },
+        {
+          "rows": [60, 116],
+          "cols": [82, 127],
+          "body": true,
+          "grow": 2,
+          "clip": [59, 117]
+        }
+      ],
+      "outer:hip": [
+        {
+          "rows": [58, 124],
+          "body": true,
+          "grow": 5,
+          "clip": [57, 126]
+        }
+      ],
+      "outer:knee": [
+        {
+          "rows": [58, 128],
+          "body": true,
+          "grow": 5,
+          "clip": [57, 150]
+        },
+        {
+          "flare": [100, 150, 22, 26]
+        }
+      ],
+      "outer:long": [
+        {
+          "rows": [58, 128],
+          "body": true,
+          "grow": 5,
+          "clip": [57, 128]
+        },
+        {
+          "flare": [100, 184, 22, 30]
+        }
+      ],
+      "shoes:low": [
+        {
+          "rows": [170, 191],
+          "body": true,
+          "grow": 2,
+          "clip": [168, 191]
+        }
+      ],
+      "shoes:ankle": [
+        {
+          "rows": [156, 191],
+          "body": true,
+          "grow": 2,
+          "clip": [154, 191]
+        }
+      ],
+      "shoes:knee": [
+        {
+          "rows": [132, 191],
+          "body": true,
+          "grow": 2,
+          "clip": [130, 191]
+        }
+      ],
+      "socks:crew": [
+        {
+          "rows": [158, 191],
+          "body": true,
+          "grow": 1,
+          "clip": [157, 191]
+        }
+      ],
+      "socks:knee": [
+        {
+          "rows": [140, 191],
+          "body": true,
+          "grow": 1,
+          "clip": [139, 191]
+        }
       ]
     },
     "hints": {
@@ -374,7 +681,52 @@
     "protectRows": 58,
     "dropRows": {
       "top": [96, 191],
+      "top:regular": [96, 191],
+      "top:crop": [92, 191],
+      "top:long": null,
       "bottom": [0, 101]
+    },
+    "lengthOptions": {
+      "top": [
+        ["crop", "크롭"],
+        ["regular", "기본"],
+        ["long", "롱·튜닉"]
+      ],
+      "bottom": [
+        ["shorts", "반바지"],
+        ["mini", "미니스커트"],
+        ["midi", "미디스커트"],
+        ["maxi", "롱스커트"],
+        ["pants", "긴바지"]
+      ],
+      "onepiece": [
+        ["mini", "미니"],
+        ["midi", "미디"],
+        ["maxi", "맥시"]
+      ],
+      "outer": [
+        ["crop", "크롭"],
+        ["hip", "엉덩이"],
+        ["knee", "무릎"],
+        ["long", "롱"]
+      ],
+      "shoes": [
+        ["low", "단화·힐"],
+        ["ankle", "앵클부츠"],
+        ["knee", "롱부츠"]
+      ],
+      "socks": [
+        ["crew", "발목·크루"],
+        ["knee", "니삭스"]
+      ]
+    },
+    "lengthDefault": {
+      "top": "regular",
+      "bottom": "pants",
+      "onepiece": "midi",
+      "outer": "knee",
+      "shoes": "low",
+      "socks": "crew"
     }
   }
 }
