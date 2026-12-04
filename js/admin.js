@@ -4,7 +4,7 @@
 // - 이 기기(IndexedDB)에 바로 저장 → 게임에 즉시 반영
 // - GitHub 토큰을 넣으면 "온라인 저장" → 커밋 1개로 올리고 Vercel이 자동 배포 (모든 기기에서 보임)
 import { $, el, esc, idb, store, toCanvas, canvasToBlob, blobToBase64, hexToInt, thumb, bbox } from "./util.js";
-import { aiToken, buildMask, maskCanvas, maskOverlay, getBalance, inpaint, extractGarment, extractHide, bodyPalettes } from "./ai.js";
+import { aiToken, buildMask, maskCanvas, maskOverlay, getBalance, inpaint, extractGarment, extractHide, bodyPalettes, neutralize } from "./ai.js";
 
 const GH_KEY = "pixelcloset.v1.github";
 // 크기는 게임 설정에서 받아와요
@@ -931,9 +931,11 @@ async function generateOne({ token, cat, len, fit, prompt, name, tags, recolor, 
   const description = (tpl.includes("{context}") ? tpl.replace("{context}", ctx) : tpl + ctx).replace("{item}", item);
   const key = maskKey(o, cat, len);
   const dropRows = key in o.dropRows ? o.dropRows[key] : (o.dropRows[cat] || null);
+  // 분홍 옷을 원한 게 아니면 분홍 쪽으로 끌려가지 않게
+  const negative = /pink|rose|blush/i.test(prompt) ? o.negative : `${o.negative}, pink clothes, pastel pink`;
   const { image, usage } = await inpaint({
-    token, description, negative: o.negative, guidance: o.guidance,
-    base, mask, seed: Math.floor(Math.random() * 1e9),
+    token, description, negative, guidance: o.guidance,
+    base: o.neutralize === false ? base : neutralize(base, mk), mask, seed: Math.floor(Math.random() * 1e9),
   });
   const draft = {
     key: Math.random().toString(36).slice(2),
@@ -1072,7 +1074,12 @@ async function runCatalog() {
           name: x.name, tags: x.tags, recolor: x.recolor, catalogId: x.id,
         });
         const px = opaqueCount(draft.canvas);
-        if (px < (x.minPixels || 150) && attempt === 0) { retried++; log.push([x.id, "retry", px]); continue; }
+        if (px < (x.minPixels || 150)) {
+          log.push([x.id, attempt === 0 ? "retry" : "too-small", px]);
+          if (attempt === 0) { retried++; continue; }
+          failed++;
+          break;
+        }
         await addDrafts([draft], { quiet: true });
         done++;
         log.push([x.id, "ok", px]);
