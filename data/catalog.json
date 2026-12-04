@@ -871,7 +871,8 @@
     "fall",
     "winter"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s02",
@@ -885,19 +886,21 @@
     "fall",
     "winter"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s03",
    "cat": "shoes",
    "fit": "regular",
    "name": "하이탑 캔버스",
-   "prompt": "black high top canvas sneakers",
+   "prompt": "black high top canvas sneakers covering her ankles",
    "tags": [
     "spring",
     "fall"
    ],
-   "len": "ankle"
+   "len": "ankle",
+   "minPixels": 150
   },
   {
    "id": "s04",
@@ -911,7 +914,8 @@
     "fall",
     "winter"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s05",
@@ -925,7 +929,8 @@
     "fall",
     "winter"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s06",
@@ -937,7 +942,8 @@
     "spring",
     "fall"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s07",
@@ -949,7 +955,8 @@
     "spring",
     "fall"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s08",
@@ -961,7 +968,8 @@
     "spring",
     "summer"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s09",
@@ -973,7 +981,8 @@
     "spring",
     "fall"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s10",
@@ -985,7 +994,8 @@
     "spring",
     "summer"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s11",
@@ -996,7 +1006,8 @@
    "tags": [
     "summer"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s12",
@@ -1007,7 +1018,8 @@
    "tags": [
     "summer"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s13",
@@ -1018,7 +1030,8 @@
    "tags": [
     "summer"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s14",
@@ -1029,88 +1042,96 @@
    "tags": [
     "summer"
    ],
-   "len": "low"
+   "len": "low",
+   "minPixels": 60
   },
   {
    "id": "s15",
    "cat": "shoes",
    "fit": "regular",
    "name": "첼시 부츠",
-   "prompt": "black leather chelsea ankle boots",
+   "prompt": "black leather chelsea boots covering her ankles",
    "tags": [
     "fall",
     "winter"
    ],
-   "len": "ankle"
+   "len": "ankle",
+   "minPixels": 150
   },
   {
    "id": "s16",
    "cat": "shoes",
    "fit": "regular",
    "name": "워커",
-   "prompt": "black lace-up combat boots",
+   "prompt": "black lace-up combat boots covering her ankles",
    "tags": [
     "fall",
     "winter"
    ],
-   "len": "ankle"
+   "len": "ankle",
+   "minPixels": 150
   },
   {
    "id": "s17",
    "cat": "shoes",
    "fit": "regular",
    "name": "앵클 힐부츠",
-   "prompt": "brown suede heeled ankle boots",
+   "prompt": "brown suede high heel ankle boots covering her ankles",
    "tags": [
     "fall"
    ],
-   "len": "ankle"
+   "len": "ankle",
+   "minPixels": 150
   },
   {
    "id": "s18",
    "cat": "shoes",
    "fit": "regular",
    "name": "어그부츠",
-   "prompt": "tan sheepskin fluffy winter boots",
+   "prompt": "tan fluffy sheepskin winter boots covering her ankles",
    "tags": [
     "winter"
    ],
-   "len": "ankle"
+   "len": "ankle",
+   "minPixels": 150
   },
   {
    "id": "s19",
    "cat": "shoes",
    "fit": "regular",
    "name": "롱부츠",
-   "prompt": "black leather knee high riding boots",
+   "prompt": "tall black leather riding boots that reach up to her knees, covering her lower legs",
    "tags": [
     "fall",
     "winter"
    ],
-   "len": "knee"
+   "len": "knee",
+   "minPixels": 300
   },
   {
    "id": "s20",
    "cat": "shoes",
    "fit": "regular",
    "name": "니하이 스웨이드 부츠",
-   "prompt": "beige suede knee high heeled boots",
+   "prompt": "tall beige suede heeled boots that reach up to her knees, covering her lower legs",
    "tags": [
     "fall",
     "winter"
    ],
-   "len": "knee"
+   "len": "knee",
+   "minPixels": 300
   },
   {
    "id": "s21",
    "cat": "shoes",
    "fit": "regular",
    "name": "레인부츠",
-   "prompt": "yellow rubber rain boots",
+   "prompt": "yellow rubber rain boots reaching mid-calf, covering her lower legs",
    "tags": [
     "spring"
    ],
-   "len": "knee"
+   "len": "knee",
+   "minPixels": 300
   },
   {
    "id": "k01",
@@ -1124,7 +1145,8 @@
     "fall",
     "winter"
    ],
-   "len": "crew"
+   "len": "crew",
+   "minPixels": 60
   },
   {
    "id": "k02",
@@ -1136,43 +1158,47 @@
     "spring",
     "summer"
    ],
-   "len": "crew"
+   "len": "crew",
+   "minPixels": 60
   },
   {
    "id": "k03",
    "cat": "socks",
    "fit": "regular",
    "name": "검정 니삭스",
-   "prompt": "black knee high socks",
+   "prompt": "black knee high socks covering her lower legs up to the knees",
    "tags": [
     "fall",
     "winter"
    ],
-   "len": "knee"
+   "len": "knee",
+   "minPixels": 200
   },
   {
    "id": "k04",
    "cat": "socks",
    "fit": "regular",
    "name": "줄무늬 니삭스",
-   "prompt": "white knee socks with navy stripes at the top",
+   "prompt": "white knee high socks with navy stripes at the top, covering her lower legs",
    "tags": [
     "spring",
     "fall"
    ],
    "len": "knee",
-   "recolor": false
+   "recolor": false,
+   "minPixels": 200
   },
   {
    "id": "k05",
    "cat": "socks",
    "fit": "regular",
    "name": "루즈 니트 삭스",
-   "prompt": "cream slouchy knit leg warmer socks",
+   "prompt": "cream slouchy knit leg warmers covering her lower legs",
    "tags": [
     "winter"
    ],
-   "len": "knee"
+   "len": "knee",
+   "minPixels": 200
   },
   {
    "id": "g01",

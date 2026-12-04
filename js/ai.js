@@ -356,19 +356,35 @@ export function extractGarment({ result, base, mask, palettes, body, protectRows
   const minSize = keepSmall ? 6 : Math.max(12, Math.round(biggest * 0.06));
   for (const comp of comps) if (comp.length < minSize) comp.forEach((q) => (d[q * 4 + 3] = 0));
 
-  // 안쪽 작은 구멍 메우기 (주변 색 평균)
-  for (let pass = 0; pass < 2; pass++) {
-    for (let y = 1; y < H - 1; y++) {
-      for (let x = 1; x < W - 1; x++) {
-        const i = y * W + x, p = i * 4;
-        if (d[p + 3] || !zone[i]) continue;
-        const nb = [i - 1, i + 1, i - W, i + W].filter((n) => d[n * 4 + 3]);
-        if (nb.length >= 3) {
-          for (let k = 0; k < 3; k++) d[p + k] = Math.round(nb.reduce((a, n) => a + d[n * 4 + k], 0) / nb.length);
-          d[p + 3] = 255;
-        }
-      }
+  // 옷 안쪽에 갇힌 구멍 메우기: 바깥과 이어지지 않은 빈 칸은 실수로 지워진 것 → 주변 색으로 채움
+  const outside = new Uint8Array(W * H);
+  const st = [];
+  for (let x = 0; x < W; x++) st.push(x, (H - 1) * W + x);
+  for (let y = 0; y < H; y++) st.push(y * W, y * W + W - 1);
+  while (st.length) {
+    const q = st.pop();
+    if (outside[q] || d[q * 4 + 3]) continue;
+    outside[q] = 1;
+    const x = q % W, y = (q / W) | 0;
+    if (x > 0) st.push(q - 1);
+    if (x < W - 1) st.push(q + 1);
+    if (y > 0) st.push(q - W);
+    if (y < H - 1) st.push(q + W);
+  }
+  let holes = [];
+  for (let i = 0; i < W * H; i++) if (!d[i * 4 + 3] && !outside[i]) holes.push(i);
+  for (let pass = 0; pass < 12 && holes.length; pass++) {
+    const rest = [], fills = [];
+    for (const i of holes) {
+      const nb = [i - 1, i + 1, i - W, i + W, i - W - 1, i - W + 1, i + W - 1, i + W + 1].filter((n) => n >= 0 && n < W * H && d[n * 4 + 3]);
+      if (nb.length >= 2) fills.push([i, nb]);
+      else rest.push(i);
     }
+    for (const [i, nb] of fills) {
+      for (let k = 0; k < 3; k++) d[i * 4 + k] = Math.round(nb.reduce((acc, n) => acc + d[n * 4 + k], 0) / nb.length);
+      d[i * 4 + 3] = 255;
+    }
+    holes = rest;
   }
   ctx.putImageData(img, 0, 0);
   return c;
